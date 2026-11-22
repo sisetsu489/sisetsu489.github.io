@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      施設予約システム PRO 開発・販売元 | クラウド＆AI業務システム開発
+    </title>
+    <meta
+      name="description"
+      content="Google Workspaceを活用した低コスト・高セキュリティな施設予約システムPROの開発・販売を行っています。公共施設・公民館・コミュニティセンターのDXを支援します。"
+    />
+    <style>
+      :root {
+        --primary: #0f4c81;
+        --primary-light: #1e6bb8;
+        --accent: #eab308;
+        --bg-cream: #faf8f5;
+        --bg-white: #ffffff;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --border: #e2e8f0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+          Meiryo, sans-serif;
+        color: var(--text-main);
+        background-color: var(--bg-cream);
+        line-height: 1.75;
+      }
+
+      a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      /* ヘッダー */
+      header {
+        background: var(--bg-white);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 14px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: var(--text-main);
+      }
+
+      .brand img {
+        height: 40px;
+        width: auto;
+        border-radius: 6px;
+        object-fit: contain;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 20px;
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      .nav-links a {
+        color: var(--text-main);
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary-light);
+      }
+
+      /* ヒーローセクション */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          #0f2942 0%,
+          #0f4c81 60%,
+          #1d6fa5 100%
+        );
+        color: #ffffff;
+        padding: 80px 20px;
+        text-align: center;
+      }
+
+      .hero-inner {
+        max-width: 820px;
+        margin: 0 auto;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 4px 14px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+        margin-bottom: 20px;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        line-height: 1.35;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .hero p {
+        font-size: 1.05rem;
+        color: #e2e8f0;
+        margin-bottom: 36px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 14px 28px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.98rem;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      }
+
+      .btn-accent {
+        background: var(--accent);
+        color: #0f172a;
+      }
+
+      .btn-outline {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+
+      /* 共通セクション */
+      section {
+        padding: 72px 20px;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 44px;
+      }
+
+      .section-title span {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--primary-light);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+
+      .section-title h2 {
+        font-size: 1.75rem;
+        color: var(--text-main);
+      }
+
+      /* 開発理念カード */
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+      }
+
+      .card {
+        background: var(--bg-white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      }
+
+      .card-icon {
+        font-size: 1.8rem;
+        margin-bottom: 12px;
+      }
+
+      .card h3 {
+        font-size: 1.15rem;
+        margin-bottom: 10px;
+        color: var(--primary);
+      }
+
+      .card p {
+        font-size: 0.94rem;
+        color: var(--text-muted);
+      }
+
+      /* 製品紹介エリア */
+      .product-section {
+        background: var(--bg-white);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .product-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        align-items: center;
+      }
+
+      @media (max-width: 768px) {
+        .product-box {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .product-visual {
+        background: var(--bg-cream);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .product-visual img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+      }
+
+      .product-info h3 {
+        font-size: 1.5rem;
+        margin-bottom: 14px;
+        color: var(--text-main);
+      }
+
+      .product-info p {
+        color: var(--text-muted);
+        margin-bottom: 18px;
+        font-size: 0.96rem;
+      }
+
+      .feature-list {
+        list-style: none;
+        margin-bottom: 24px;
+      }
+
+      .feature-list li {
+        padding: 6px 0;
+        font-size: 0.94rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .feature-list li::before {
+        content: "✓";
+        color: var(--primary-light);
+        font-weight: 700;
+      }
+
+      .product-links {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #ffffff;
+      }
+
+      .btn-secondary {
+        background: var(--bg-cream);
+        color: var(--primary);
+        border: 1px solid var(--primary);
+      }
+
+      /* 開発元情報テーブル */
+      .info-table {
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+        background: var(--bg-white);
+        border-collapse: collapse;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+
+      .info-table th,
+      .info-table td {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        font-size: 0.95rem;
+      }
+
+      .info-table th {
+        width: 30%;
+        background: #f8fafc;
+        color: var(--text-main);
+        font-weight: 600;
+      }
+
+      .info-table tr:last-child th,
+      .info-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* フッター */
+      footer {
+        background: #0f172a;
+        color: #94a3b8;
+        padding: 40px 20px;
+        font-size: 0.88rem;
+      }
+
+      .footer-inner {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
+        color: #cbd5e1;
+      }
+
+      .footer-links a:hover {
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ヘッダー -->
+    <header>
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <img
+            src="logo2.jpg"
+            alt="ブランドロゴ"
+            onerror="this.style.display = 'none'"
+          />
+          <span>Web System Development</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#philosophy">開発理念</a>
+          <a href="#product">製品紹介</a>
+          <a href="#about">開発元概要</a>
+          <a href="lp.html">製品詳細・申込</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="hero-badge">Google Workspace 業務システム開発・販売</span>
+        <h1>
+          現場の予約管理を、もっとシンプルに、<br />もっと安全・低コストに。
+        </h1>
+        <p>
+          高額な月額クラウドサービスに頼らず、普段お使いの Google
+          スプレッドシート環境だけで完結する<br />
+          「施設予約システム PRO」を開発・提供しています。
+        </p>
+        <div class="hero-buttons">
+          <a href="lp.html" class="btn btn-accent"
+            >施設予約システム PRO の詳細を見る</a
+          >
+          <a href="setup.html" class="btn btn-outline"
+            >導入・セットアップはこちら</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 開発理念 -->
+    <section id="philosophy">
+      <div class="container">
+        <div class="section-title">
+          <span>PHILOSOPHY</span>
+          <h2>システム開発における3つのこだわり</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">🔒</div>
+            <h3>データはすべて自組織内に完結</h3>
+            <p>
+              予約台帳や利用者情報は外部サーバーではなく、導入施設様ご自身の
+              Google
+              ドライブ内に保存されます。情報漏洩リスクを抑えた安全な運用が可能です。
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💡</div>
+            <h3>維持費ゼロ・買い切り型の安心設計</h3>
+            <p>
+              一般的な予約SaaSのような毎月の高額なランニングコストは不要です。予算規模の限られた公民館・自治体施設・地域コミュニティでも無理なく導入できます。
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⚙️</div>
+            <h3>現場の「使いやすさ」を最優先</h3>
+            <p>
+              スマホからの24時間Web予約受付から、窓口での電話予約代理入力、ダブルブッキング防止、休館日・備品管理まで、現場担当者の声をもとに設計しています。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 製品紹介 -->
+    <section id="product" class="product-section">
+      <div class="container">
+        <div class="section-title">
+          <span>PRODUCTS</span>
+          <h2>提供製品のご案内</h2>
+        </div>
+        <div class="product-box">
+          <div class="product-visual">
+            <img
+              src="main.jpg"
+              alt="施設予約システム PRO 画面イメージ"
+              onerror="this.alt = '施設予約システム PRO'"
+            />
+          </div>
+          <div class="product-info">
+            <h3>施設予約システム PRO</h3>
+            <p>
+              公民館、コミュニティセンター、貸し会議室、スポーツ施設、レンタルスペースなどの予約受付・部屋割り管理を自動化する
+              Web アプリケーションです。
+            </p>
+            <ul class="feature-list">
+              <li>Google アカウントのみで最短5分で導入・セットアップ完了</li>
+              <li>無料お試しライセンスですぐに実機検証が可能</li>
+              <li>複数部屋・時間帯枠・備品オプション・仮予約承認に対応</li>
+              <li>利用者への自動確認メール送信・管理画面からの一括操作</li>
+            </ul>
+            <div class="product-links">
+              <a href="lp.html" class="btn btn-primary"
+                >製品紹介・料金ページへ</a
+              >
+              <a href="manual.html" class="btn btn-secondary"
+                >操作マニュアルを見る</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 開発元概要 -->
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <span>ABOUT US</span>
+          <h2>開発・販売元情報</h2>
+        </div>
+        <table class="info-table">
+          <tr>
+            <th>屋号 / ブランド名</th>
+            <td>
+              Cloud Knot クラウドノット（施設予約システム PRO 開発・販売事務局）
+            </td>
+          </tr>
+          <tr>
+            <th>事業内容</th>
+            <td>
+              Google Workspace / Apps Script
+              を活用した業務効率化システムの企画・開発・販売・導入支援
+            </td>
+          </tr>
+          <tr>
+            <th>主要製品</th>
+            <td>
+              施設予約システム PRO（<a href="https://sisetsu489.github.io.com"
+                >https://sisetsu489.githhum.io.com</a
+              >）
+            </td>
+          </tr>
+          <tr>
+            <th>お問い合わせ先</th>
+            <td>
+              <a href="mailto:support@sisetsu489.com">support@sisetsu489.com</a
+              >（導入前のご相談・お見積り・サポート窓口）
+            </td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- フッター -->
+    <footer>
+      <div class="footer-inner">
+        <div>
+          &copy; Cloud &amp; AI Systems / 施設予約システム PRO. All Rights
+          Reserved.
+        </div>
+        <div class="footer-links">
+          <a href="lp.html">製品紹介</a>
+          <a href="setup.html">セットアップ</a>
+          <a href="manual.html">操作マニュアル</a>
+          <a href="terms.html">利用規約</a>
+          <a href="privacy.html">プライバシーポリシー</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
