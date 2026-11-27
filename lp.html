@@ -37,7 +37,7 @@
         width: 100%;
         height: 100%;
         background-color: rgba(0, 0, 0, 0.85);
-        backdrop-filter: blur(4px); /* 背景を微うっすらぼかす効果 */
+        backdrop-filter: blur(4px);
         justify-content: center;
         align-items: center;
         cursor: zoom-out;
@@ -66,7 +66,6 @@
         user-select: none;
       }
 
-      /* 表示アニメーション */
       @keyframes fadeIn {
         from {
           opacity: 0;
@@ -87,7 +86,7 @@
     </style>
   </head>
   <body class="bg-slate-50 text-slate-800 font-sans antialiased">
-    <!-- ヘッダー（★ロゴ画像へ差し替え完了） -->
+    <!-- ヘッダー -->
     <header
       class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm"
     >
@@ -95,7 +94,6 @@
         class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between"
       >
         <div class="flex items-center">
-          <!-- ★ここにロゴ画像を配置しています -->
           <a href="#">
             <img
               src="logo.jpg"
@@ -107,8 +105,8 @@
         <nav
           class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-600"
         >
-          <a href="#features" class="hover:text-blue-600">８つの強み</a>
           <a href="#facilities" class="hover:text-blue-600">対象施設</a>
+          <a href="#features" class="hover:text-blue-600">８つの強み</a>
           <a href="#pricing" class="hover:text-blue-600">料金プラン</a>
           <a href="#flow" class="hover:text-blue-600">導入の流れ</a>
           <a href="#screens" class="hover:text-blue-600">画面イメージ</a>
@@ -116,9 +114,10 @@
         </nav>
         <a
           href="#contact"
+          onclick="selectPlanInForm('Lite（無料版）')"
           class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm px-4 py-2 rounded-lg transition shadow-sm"
         >
-          14日間無料でお試し
+          無料で始める（Lite）
         </a>
       </div>
     </header>
@@ -137,35 +136,36 @@
           <span
             class="inline-block bg-emerald-100 text-emerald-800 font-semibold text-xs px-3 py-1 rounded-full"
           >
-            買い切り 49,800円 / 月額・更新料0円
+            Lite版 0円（無期限） / Pro版 買い切り 49,800円
           </span>
         </div>
-        <div class="text-center py-12 px-4">
+        <div class="text-center py-8 px-4">
           <!-- メインコピー -->
           <h1
-            class="text-3xl sm:text-4xl font-extrabold text-slate-800 tracking-tight mb-4"
+            class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-800 tracking-tight mb-4 leading-tight"
           >
             施設予約をDXで<br class="sm:hidden" />
             <span class="text-blue-600">もっとシンプルに</span>
           </h1>
 
           <!-- サブコピー -->
-          <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
-            紙台帳の手間や予約トラブルを解消。現場に寄り添う直感的な予約システム。
+          <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            紙台帳の手間や予約トラブルを解消。まずは機能限定の「Lite（無料・無期限）」で実際の使い心地をお試しいただけます。
           </p>
         </div>
         <div class="flex flex-col sm:flex-row justify-center gap-4">
           <a
             href="#contact"
+            onclick="selectPlanInForm('Lite（無料版）')"
             class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-xl text-lg shadow-lg shadow-blue-500/20 transition"
           >
-            🚀 今すぐ14日間無料でお試しする
+            🚀 Lite版（無料・無期限）で始める
           </a>
           <a
             href="#pricing"
             class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-6 py-4 rounded-xl text-lg transition"
           >
-            💰 料金プランを見る
+            💰 LiteとProの違いを見る
           </a>
         </div>
       </div>
@@ -174,7 +174,6 @@
     <!-- 対象施設セクション -->
     <section id="facilities" class="py-12 bg-slate-50 px-4">
       <div class="max-w-4xl mx-auto">
-        <!-- セクションタイトル -->
         <div class="text-center mb-8">
           <h3 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">
             こんな施設・スペースにおすすめです
@@ -184,9 +183,7 @@
           </p>
         </div>
 
-        <!-- おすすめ施設カード一覧 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- カード1 -->
           <div
             class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm"
           >
@@ -199,7 +196,6 @@
             </p>
           </div>
 
-          <!-- カード2 -->
           <div
             class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm"
           >
@@ -212,7 +208,6 @@
             </p>
           </div>
 
-          <!-- カード3 -->
           <div
             class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm"
           >
@@ -225,7 +220,6 @@
             </p>
           </div>
 
-          <!-- カード4 -->
           <div
             class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm"
           >
@@ -241,10 +235,9 @@
       </div>
     </section>
 
-    <!-- アピールポイント（選ばれる理由）セクション: 7つの強み -->
+    <!-- アピールポイント（選ばれる理由）セクション: 8つの強み -->
     <section id="features" class="py-12 bg-white px-4">
       <div class="max-w-4xl mx-auto">
-        <!-- セクションタイトル -->
         <div class="text-center mb-10">
           <h3 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">
             ８つの強み
@@ -292,7 +285,7 @@
                 まさかの通信不調も「紙印刷」でカバー
               </h3>
               <p class="text-slate-600 text-xs leading-relaxed">
-                予約票や日別利用一覧はワンクリックで印刷・書面出力が可能。万が一のネットワーク障害や停電時にも、事前印刷した予約票で受付業務を止めずに継続できます。
+                予約票や日別利用一覧はワンクリックで印刷・書面出力が可能（Pro版）。万が一のネットワーク障害や停電時にも、事前印刷した予約票で受付業務を止めずに継続できます。
               </p>
             </div>
             <span
@@ -324,56 +317,30 @@
             >
           </div>
 
-          <!-- ポイント7 -->
-          <!-- 📱 強み：スマホ予約＋電話・窓口受付の両立 -->
+          <!-- ポイント4 -->
           <div
-            class="feature-card"
-            style="
-              background: #ffffff;
-              border-radius: 12px;
-              padding: 24px;
-              box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-              border: 1px solid #e2e8f0;
-              width: 100%;
-              max-width: 100%;
-              box-sizing: border-box;
-            "
+            class="p-6 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between"
           >
-            <div
-              class="feature-icon"
-              style="font-size: 2rem; margin-bottom: 12px"
-            >
-              📱
+            <div>
+              <div
+                class="w-12 h-12 bg-sky-100 text-sky-600 rounded-xl flex items-center justify-center text-2xl font-bold mb-4"
+              >
+                🤝
+              </div>
+              <h3 class="font-bold text-lg mb-2 text-slate-900">
+                スマホ予約 ＋ 電話・窓口受付の両立
+              </h3>
+              <p class="text-slate-600 text-xs leading-relaxed">
+                Webからの24時間スマホ予約に対応しながら、従来どおりの電話・窓口での代理入力（Pro版）もかんたんに統合管理。あらゆる世代の利用者に柔軟に対応できます。
+              </p>
             </div>
-            <h3
-              style="
-                font-size: 1.25rem;
-                font-weight: bold;
-                color: #1e293b;
-                margin-bottom: 8px;
-              "
+            <span
+              class="mt-4 inline-block text-[10px] bg-sky-50 text-sky-700 font-semibold px-2 py-1 rounded w-fit"
+              >全世代対応</span
             >
-              スマホ予約 ＋ 電話・窓口受付の安心両立
-            </h3>
-            <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6">
-              Webからの24時間スマホ予約に対応しながら、従来どおりの電話・窓口での手動受付もかんたんに統合管理。あらゆる世代の利用者に柔軟に対応できます。
-            </p>
-            <ul
-              style="
-                margin-top: 12px;
-                padding-left: 20px;
-                color: #475569;
-                font-size: 0.875rem;
-                line-height: 1.5;
-              "
-            >
-              <li>ダブルブッキングを防ぐリアルタイム空き状況反映</li>
-              <li>操作が苦手な年配者向けの代理入力・電話予約も即時完了</li>
-              <li>すべての予約チャネルを一括データ管理</li>
-            </ul>
           </div>
 
-          <!-- ポイント4 -->
+          <!-- ポイント5 -->
           <div
             class="p-6 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between"
           >
@@ -396,7 +363,7 @@
             >
           </div>
 
-          <!-- ポイント5 -->
+          <!-- ポイント6 -->
           <div
             class="p-6 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between"
           >
@@ -419,7 +386,7 @@
             >
           </div>
 
-          <!-- ポイント6 -->
+          <!-- ポイント7 -->
           <div
             class="p-6 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between"
           >
@@ -433,7 +400,7 @@
                 堅牢セキュリティ ＋ 規約同意機能
               </h3>
               <p class="text-slate-600 text-xs leading-relaxed">
-                Googleの高度なセキュリティ基盤に加え、独自暗号化キーでのライセンス認証を採用。フォーム申し込み時の規約同意によりトラブルリスクも防止します。
+                Googleの高度なセキュリティ基盤に加え、独自ライセンス認証を採用。予約申し込み時の規約同意によりトラブルリスクも防止します。
               </p>
             </div>
             <span
@@ -442,128 +409,350 @@
             >
           </div>
 
-          <!-- ✨ 強み：自動バックアップ機能（追加分） -->
+          <!-- ポイント8 -->
           <div
-            class="feature-card"
-            style="
-              background: #ffffff;
-              border-radius: 12px;
-              padding: 24px;
-              box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-              border: 1px solid #e2e8f0;
-            "
+            class="p-6 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between"
           >
-            <div
-              class="feature-icon"
-              style="font-size: 2rem; margin-bottom: 12px"
-            >
-              🛡️
+            <div>
+              <div
+                class="w-12 h-12 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center text-2xl font-bold mb-4"
+              >
+                💾
+              </div>
+              <h3 class="font-bold text-lg mb-2 text-slate-900">
+                万全の自動バックアップ機能
+              </h3>
+              <p class="text-slate-600 text-xs leading-relaxed">
+                毎日決まった時間に14日分のバックアップを自動生成（Pro版）。誤操作や万が一のデータ改ざん時も、ワンクリックで安全に復元できます。
+              </p>
             </div>
-            <h3
-              style="
-                font-size: 1.25rem;
-                font-weight: bold;
-                color: #1e293b;
-                margin-bottom: 8px;
-              "
+            <span
+              class="mt-4 inline-block text-[10px] bg-rose-50 text-rose-700 font-semibold px-2 py-1 rounded w-fit"
+              >自動世代管理</span
             >
-              万全の自動バックアップ機能
-            </h3>
-            <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6">
-              毎日決まった時間に14日分のバックアップを自動生成。誤操作や万が一のデータ改ざん時も、ワンクリックで2週間前の状態へ安全に復元できます。
-            </p>
-            <ul
-              style="
-                margin-top: 12px;
-                padding-left: 20px;
-                color: #475569;
-                font-size: 0.875rem;
-                line-height: 1.5;
-              "
-            >
-              <li>直近14日間の自動世代管理（古いデータは自動掃除）</li>
-              <li>管理画面からバックアップフォルダへ一発アクセス</li>
-              <li>Googleドライブ連携で強固なセキュリティ</li>
-            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 💰 料金プランセクション -->
+    <!-- 💰 料金プランセクション（Lite / Pro 2プラン対応） -->
     <section id="pricing" class="py-16 bg-slate-100">
       <div class="max-w-5xl mx-auto px-4">
         <div class="text-center mb-12">
           <h2 class="text-2xl md:text-3xl font-bold mb-3 text-slate-900">
-            明朗会計の料金プラン
+            選べる2つの料金プラン
           </h2>
           <p class="text-slate-600 text-sm max-w-2xl mx-auto">
-            月額費用や毎年の更新料は一切かかりません。導入時に一度お支払いいただくのみの買い切り体系です。
+            まずは機能限定の「Lite（無料・無期限）」で実際の使い心地をお試しいただけます。帳票印刷や窓口代理予約など全機能を使いたい場合は「Pro（買い切り）」へいつでもアップグレード可能です。
           </p>
         </div>
 
-        <div
-          class="max-w-md mx-auto bg-white rounded-3xl shadow-xl border-2 border-blue-600 overflow-hidden relative"
-        >
+        <!-- 2プラン並列カード -->
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
+          <!-- プラン1：Lite（無償版） -->
           <div
-            class="bg-blue-600 text-white text-center text-xs font-bold py-2 tracking-wider uppercase"
+            class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden flex flex-col justify-between"
           >
-            おすすめ買い切りプラン
-          </div>
-          <div class="p-8 text-center">
-            <h3 class="text-xl font-bold text-slate-800 mb-2">
-              システム本体 買い切りライセンス
-            </h3>
-            <p class="text-xs text-slate-500 mb-6">
-              Google Apps Script基盤 / 図解マニュアル付属
-            </p>
-
-            <div class="flex items-baseline justify-center gap-1 mb-2">
-              <span class="text-4xl md:text-5xl font-extrabold text-slate-900"
-                >49,800</span
+            <div>
+              <div
+                class="bg-slate-600 text-white text-center text-xs font-bold py-2 tracking-wider"
               >
-              <span class="text-lg font-bold text-slate-700">円</span>
-              <span class="text-xs text-slate-500">（税込 54,780円）</span>
+                まずは無料で始める・小規模施設向け
+              </div>
+              <div class="p-8 text-center">
+                <h3 class="text-xl font-bold text-slate-800 mb-1">
+                  施設予約システム Lite
+                </h3>
+                <p class="text-xs text-slate-500 mb-6">
+                  基本機能限定 / セットアップ動画・マニュアル完備
+                </p>
+
+                <div class="flex items-baseline justify-center gap-1 mb-2">
+                  <span class="text-4xl md:text-5xl font-extrabold text-slate-800"
+                    >0</span
+                  >
+                  <span class="text-lg font-bold text-slate-700">円</span>
+                  <span class="text-xs text-slate-500">（無期限・ずっと無料）</span>
+                </div>
+                <p
+                  class="text-xs font-bold text-slate-600 bg-slate-100 py-1.5 px-4 rounded-full inline-block mb-6"
+                >
+                  クレジットカード登録不要 / 期間制限なし
+                </p>
+
+                <ul
+                  class="text-left space-y-3 text-sm text-slate-700 border-t border-slate-100 pt-6"
+                >
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-blue-600 font-bold">✓</span>
+                    <span
+                      ><b>Web予約受付・空き状況カレンダー</b
+                      >（24時間自動受付）</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-blue-600 font-bold">✓</span>
+                    <span><b>施設・部屋登録は最大3部屋まで</b></span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-blue-600 font-bold">✓</span>
+                    <span
+                      ><b>当日の来館受付・予約一覧</b>（閲覧・変更・取消）</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-blue-600 font-bold">✓</span>
+                    <span><b>セットアップ動画・図解マニュアル</b>完備</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-slate-400">
+                    <span class="font-bold">✕</span>
+                    <span
+                      >窓口代理予約・週間マップ・各種帳票印刷・CSV出力・自動バックアップは非対応</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2.5 text-slate-400">
+                    <span class="font-bold">✕</span>
+                    <span>個別メールサポートなし（セルフセットアップ）</span>
+                  </li>
+                </ul>
+              </div>
             </div>
-            <p
-              class="text-xs font-bold text-emerald-600 bg-emerald-50 py-1.5 px-4 rounded-full inline-block mb-8"
-            >
-              月額利用料 0円 / 更新料 0円 / サーバー維持費 0円
-            </p>
 
-            <ul
-              class="text-left space-y-3 text-sm text-slate-700 mb-8 border-t border-b border-slate-100 py-6"
-            >
-              <li class="flex items-center gap-3">
-                <span class="text-emerald-500 font-bold">✓</span>
-                <span><b>システム本体全機能</b>の永続利用権</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <span class="text-emerald-500 font-bold">✓</span>
-                <span><b>納品後30日間の無料メールサポート</b>付き</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <span class="text-emerald-500 font-bold">✓</span>
-                <span>初心者でも安心の<b>「初期設定マニュアル」</b>付属</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <span class="text-emerald-500 font-bold">✓</span>
-                <span><b>14日間の無料お試し期間</b>あり（即日利用可能）</span>
-              </li>
-            </ul>
+            <div class="p-8 pt-0">
+              <a
+                href="#contact"
+                onclick="selectPlanInForm('Lite（無料版）')"
+                class="block w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 rounded-xl shadow transition text-center text-base"
+              >
+                Lite（無料・無期限）を申し込む
+              </a>
+            </div>
+          </div>
 
-            <a
-              href="#contact"
-              class="block w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg transition text-base"
-            >
-              まずは14日間無料で試してみる
-            </a>
+          <!-- プラン2：Pro（有償買い切り版） -->
+          <div
+            class="bg-white rounded-3xl shadow-xl border-2 border-blue-600 overflow-hidden flex flex-col justify-between relative"
+          >
+            <div>
+              <div
+                class="bg-blue-600 text-white text-center text-xs font-bold py-2 tracking-wider"
+              >
+                おすすめ・公共施設や本格運用に最適
+              </div>
+              <div class="p-8 text-center">
+                <h3 class="text-xl font-bold text-slate-800 mb-1">
+                  施設予約システム Pro
+                </h3>
+                <p class="text-xs text-slate-500 mb-6">
+                  全機能アンロック / 買い切りライセンス
+                </p>
+
+                <div class="flex items-baseline justify-center gap-1 mb-2">
+                  <span class="text-4xl md:text-5xl font-extrabold text-slate-900"
+                    >49,800</span
+                  >
+                  <span class="text-lg font-bold text-slate-700">円</span>
+                  <span class="text-xs text-slate-500">（税込 54,780円）</span>
+                </div>
+                <p
+                  class="text-xs font-bold text-emerald-600 bg-emerald-50 py-1.5 px-4 rounded-full inline-block mb-6"
+                >
+                  月額利用料 0円 / 更新料 0円 / サーバー維持費 0円
+                </p>
+
+                <ul
+                  class="text-left space-y-3 text-sm text-slate-700 border-t border-slate-100 pt-6"
+                >
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-emerald-500 font-bold">✓</span>
+                    <span><b>Liteの全機能 ＋ 部屋数・施設数の登録無制限</b></span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-emerald-500 font-bold">✓</span>
+                    <span
+                      ><b>電話・窓口の代理予約機能</b> ＆
+                      <b>週間俯瞰マップ</b></span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-emerald-500 font-bold">✓</span>
+                    <span
+                      ><b>公的帳票の一括印刷</b
+                      >（申請書・許可書・請求書・領収書・受付台帳）</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-emerald-500 font-bold">✓</span>
+                    <span
+                      ><b
+                        >各種CSVデータ出力・利用統計・日次自動バックアップ</b
+                      ></span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-emerald-500 font-bold">✓</span>
+                    <span><b>納品後30日間の導入メールサポート付き</b></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="p-8 pt-0">
+              <a
+                href="#contact"
+                onclick="selectPlanInForm('Pro（買い切り版）')"
+                class="block w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg transition text-center text-base"
+              >
+                Pro（全機能買い切り）を申し込む
+              </a>
+            </div>
           </div>
         </div>
 
-        <!-- コスト比較表 -->
+        <!-- 機能比較表（コンパクト版） -->
         <div
-          class="mt-12 max-w-3xl mx-auto bg-white rounded-2xl p-6 border border-slate-200 shadow-sm"
+          class="mt-12 max-w-4xl mx-auto bg-white rounded-2xl p-6 border border-slate-200 shadow-sm"
+        >
+          <h4 class="font-bold text-center text-slate-800 mb-4 text-base">
+            Lite版（無料）と Pro版（買い切り）の機能比較
+          </h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs md:text-sm text-left">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-600 bg-slate-50">
+                  <th class="p-3">機能・サービス項目</th>
+                  <th class="p-3 text-center w-28">Lite（無料）</th>
+                  <th
+                    class="p-3 text-center w-28 text-blue-600 font-bold bg-blue-50/50"
+                  >
+                    Pro（有料）
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="p-3 font-medium">利用料金・有効期限</td>
+                  <td class="p-3 text-center font-bold">0円（無期限）</td>
+                  <td
+                    class="p-3 text-center font-bold text-blue-600 bg-blue-50/30"
+                  >
+                    49,800円（永久）
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium">登録できる部屋・スペース数</td>
+                  <td class="p-3 text-center">最大 3部屋まで</td>
+                  <td
+                    class="p-3 text-center font-bold text-blue-600 bg-blue-50/30"
+                  >
+                    無制限
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium">
+                    24時間Web予約・空き状況表示・自動メール
+                  </td>
+                  <td class="p-3 text-center text-emerald-600 font-bold">○</td>
+                  <td
+                    class="p-3 text-center text-emerald-600 font-bold bg-blue-50/30"
+                  >
+                    ○
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium">
+                    当日の来館受付・予約一覧（変更・取消）
+                  </td>
+                  <td class="p-3 text-center text-emerald-600 font-bold">○</td>
+                  <td
+                    class="p-3 text-center text-emerald-600 font-bold bg-blue-50/30"
+                  >
+                    ○
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium">電話・窓口からの代理予約入力</td>
+                  <td class="p-3 text-center text-slate-400">✕</td>
+                  <td
+                    class="p-3 text-center text-emerald-600 font-bold bg-blue-50/30"
+                  >
+                    ○
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium">
+                    週間マップ（全部屋の俯瞰スケジュール表）
+                  </td>
+                  <td class="p-3 text-center text-slate-400">✕</td>
+                  <td
+                    class="p-3 text-center text-emerald-600 font-bold bg-blue-50/30"
+                  >
+                    ○
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium">
+                    申請書・許可書・領収書・受付台帳の一括印刷
+                  </td>
+                  <td class="p-3 text-center text-slate-400">✕</td>
+                  <td
+                    class="p-3 text-center text-emerald-600 font-bold bg-blue-50/30"
+                  >
+                    ○
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium">
+                    各種CSV出力・利用統計レポート・年次アーカイブ
+                  </td>
+                  <td class="p-3 text-center text-slate-400">✕</td>
+                  <td
+                    class="p-3 text-center text-emerald-600 font-bold bg-blue-50/30"
+                  >
+                    ○
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium">
+                    日次自動バックアップ＆ワンクリック復元
+                  </td>
+                  <td class="p-3 text-center text-slate-400">✕</td>
+                  <td
+                    class="p-3 text-center text-emerald-600 font-bold bg-blue-50/30"
+                  >
+                    ○
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium">
+                    セットアップ動画・図解マニュアル
+                  </td>
+                  <td class="p-3 text-center text-emerald-600 font-bold">○</td>
+                  <td
+                    class="p-3 text-center text-emerald-600 font-bold bg-blue-50/30"
+                  >
+                    ○
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium">導入時の個別メールサポート</td>
+                  <td class="p-3 text-center text-slate-400">
+                    なし（自己解決）
+                  </td>
+                  <td
+                    class="p-3 text-center font-bold text-blue-600 bg-blue-50/30"
+                  >
+                    30日間無料付き
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 一般的なクラウド予約システムとの年間コスト比較 -->
+        <div
+          class="mt-8 max-w-4xl mx-auto bg-white rounded-2xl p-6 border border-slate-200 shadow-sm"
         >
           <h4
             class="font-bold text-center text-slate-800 mb-4 text-sm md:text-base"
@@ -579,7 +768,7 @@
                   <th class="p-3">項目</th>
                   <th class="p-3">一般的な予約システム(SaaS)</th>
                   <th class="p-3 text-blue-600 font-bold bg-blue-50/50">
-                    当システム（買い切り）
+                    当システム Pro（買い切り）
                   </th>
                 </tr>
               </thead>
@@ -634,10 +823,10 @@
               1
             </div>
             <h3 class="font-bold text-base mb-2 text-slate-900">
-              無料お試し申込
+              プランを選んでお申込み
             </h3>
             <p class="text-xs text-slate-600 leading-relaxed">
-              ページ下部のフォームからお申込み。数分で体験版の設定案内メールが届きます。
+              まずは無料の「Lite版」または全機能の「Pro版」を選んで送信。Lite版は数分でライセンスキーと案内メールが届きます。
             </p>
           </div>
 
@@ -650,10 +839,10 @@
               2
             </div>
             <h3 class="font-bold text-base mb-2 text-slate-900">
-              14日間しっかり検証
+              動画・マニュアルで初期設定
             </h3>
             <p class="text-xs text-slate-600 leading-relaxed">
-              図解ガイドに沿って設定（約15分）。お持ちのスマホやPCで動作・使い勝手を確認。
+              専用セットアップ画面からワンクリックでシステムを生成。動画と図解ガイドに沿って約15分で施設情報を登録できます。
             </p>
           </div>
 
@@ -666,10 +855,10 @@
               3
             </div>
             <h3 class="font-bold text-base mb-2 text-slate-900">
-              正規ライセンス発行
+              無期限利用・いつでもProへ切替
             </h3>
             <p class="text-xs text-slate-600 leading-relaxed">
-              気に入っていただけたら本契約。ライセンスキーを入力すればそのまま本格運用スタート！
+              Lite版はそのまま無期限で運用可能。帳票印刷や代理予約が必要になったタイミングでProキーを入力すればデータそのまま全機能が開放されます。
             </p>
           </div>
         </div>
@@ -704,33 +893,25 @@
             class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200"
           >
             <div
-              class="bg-slate-200 h-48 rounded-xl flex items-center justify-center text-slate-400 font-bold mb-4"
+              class="bg-slate-200 h-48 rounded-xl flex flex-col items-center justify-center text-slate-400 font-bold mb-4 overflow-hidden p-2"
             >
               <img
                 src="main.jpg"
                 alt="管理ダッシュボード"
-                class="zoomable-img"
+                class="zoomable-img max-h-36"
                 onclick="openImageModal(this)"
               />
-              <p
-                style="
-                  font-size: 0.8rem;
-                  color: #64748b;
-                  text-align: center;
-                  margin-top: 4px;
-                "
-              >
+              <p class="text-[11px] text-slate-500 mt-1 font-normal">
                 ※画像をクリックすると拡大します
               </p>
             </div>
             <h3 class="font-bold text-lg mb-1">管理ダッシュボード</h3>
             <p class="text-slate-600 text-xs">
-              全顧客のステータスやライセンス状況を一括管理できます。
+              予約状況や受付ステータスを一括管理できます。
             </p>
           </div>
         </div>
 
-        <!-- モーダル起動ボタン -->
         <div class="text-center">
           <button
             type="button"
@@ -798,20 +979,20 @@
             </div>
             <div class="font-bold text-slate-800 mb-1">3. PCダッシュボード</div>
             <div class="text-slate-500 text-[11px]">
-              顧客一覧・集計グラフ表示
+              予約一覧・集計レポート表示
             </div>
           </div>
           <div class="border rounded-xl p-3 bg-slate-50">
             <div
               class="bg-slate-200 h-32 rounded-lg mb-2 flex items-center justify-center text-slate-400 font-bold"
             >
-              ［ キー発行 ］
+              ［ 帳票印刷 ］
             </div>
             <div class="font-bold text-slate-800 mb-1">
-              4. ライセンス発行画面
+              4. 申請書・許可書・領収書印刷
             </div>
             <div class="text-slate-500 text-[11px]">
-              ワンクリック自動メール送付
+              ワンクリック一括印刷（Pro版）
             </div>
           </div>
           <div class="border rounded-xl p-3 bg-slate-50">
@@ -851,44 +1032,34 @@
       </div>
     </div>
 
-    <script>
-      // 画面イメージモーダル制御用スクリプト
-      function openScreenModal() {
-        document.getElementById("screenModal").classList.remove("hidden");
-      }
-      function closeScreenModal() {
-        document.getElementById("screenModal").classList.add("hidden");
-      }
-    </script>
-
     <!-- マニュアル・資料ダウンロードセクション -->
     <section id="manual" class="py-16 bg-white">
       <div class="max-w-4xl mx-auto px-4 text-center">
         <h2 class="text-2xl md:text-3xl font-bold mb-4">
-          マニュアル・機能一覧資料
+          セットアップ動画・マニュアル資料
         </h2>
         <p class="text-slate-600 text-sm mb-8">
-          導入前の確認や設定手順について、以下のドキュメントを自由に閲覧いただけます。
+          Lite版・Pro版とも、初めての方でも迷わず導入できる動画と図解マニュアルをご用意しています。
         </p>
 
         <div class="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
           <a
-            href="#"
+            href="manual.html"
             target="_blank"
             class="p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left transition shadow-sm"
           >
             <div>
               <div class="font-bold text-sm text-slate-800">
-                📄 初期設定ガイド（PDF）
+                🎬 セットアップ動画・初期設定ガイド
               </div>
               <div class="text-xs text-slate-500">
-                導入までの3ステップを解説
+                導入までの3ステップを動画と図解で解説
               </div>
             </div>
             <span class="text-blue-600 text-sm font-bold">閲覧 ➔</span>
           </a>
           <a
-            href="#"
+            href="manual.html"
             target="_blank"
             class="p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left transition shadow-sm"
           >
@@ -897,7 +1068,7 @@
                 📖 管理者操作マニュアル
               </div>
               <div class="text-xs text-slate-500">
-                ライセンス発行や顧客管理の手順
+                日々の受付・予約管理・帳票出力の手順
               </div>
             </div>
             <span class="text-blue-600 text-sm font-bold">閲覧 ➔</span>
@@ -919,14 +1090,14 @@
             <summary
               class="font-bold cursor-pointer list-none flex justify-between items-center"
             >
-              <span>Q. 購入後、本当に月額費用や更新料はかかりませんか？</span>
+              <span>Q. Lite版は本当にずっと無料で使えますか？期間制限はありますか？</span>
               <span
                 class="text-blue-600 group-open:rotate-180 transition-transform"
                 >▼</span
               >
             </summary>
             <p class="text-slate-600 text-sm mt-4 leading-relaxed">
-              はい、かかりません。一括49,800円（税込54,780円）の買い切り型システムのため、2年目以降も月額費用や更新費用が発生することなく永続的にご利用いただけます。
+              はい、Lite版は期間制限なしでずっと無料（0円）でご利用いただけます。基本のWeb予約受付・空き状況カレンダー・当日の来館受付・予約一覧（最大3部屋まで）が利用可能です。なお、Lite版はセットアップ動画・マニュアルによるセルフ導入となり、個別メールサポートは付属いたしません。
             </p>
           </details>
 
@@ -936,16 +1107,31 @@
             <summary
               class="font-bold cursor-pointer list-none flex justify-between items-center"
             >
-              <span
-                >Q. 納品後のサポート期間や対応方法はどうなっていますか？</span
-              >
+              <span>Q. Lite版からPro版へ後から切り替えることはできますか？</span>
               <span
                 class="text-blue-600 group-open:rotate-180 transition-transform"
                 >▼</span
               >
             </summary>
             <p class="text-slate-600 text-sm mt-4 leading-relaxed">
-              納品後30日間の「無料メールサポート」が付属しています。初期設定でのつまずきや不具合が発生した場合、メールにて丁寧にサポートいたしますのでご安心ください。
+              はい、いつでも切り替え可能です。すでにLite版で登録した施設設定・会員データ・予約履歴はすべてそのまま引き継がれ、Pro版ライセンスキーを入力するだけで帳票印刷や窓口代理予約などの全機能が即座に開放されます。
+            </p>
+          </details>
+
+          <details
+            class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 group"
+          >
+            <summary
+              class="font-bold cursor-pointer list-none flex justify-between items-center"
+            >
+              <span>Q. Pro版を購入後、月額費用や更新料はかかりませんか？</span>
+              <span
+                class="text-blue-600 group-open:rotate-180 transition-transform"
+                >▼</span
+              >
+            </summary>
+            <p class="text-slate-600 text-sm mt-4 leading-relaxed">
+              はい、かかりません。一括49,800円（税込54,780円）の買い切り型システムのため、2年目以降も月額費用や更新費用が発生することなく永続的にご利用いただけます。また、納品後30日間の無料メールサポートも付属しています。
             </p>
           </details>
 
@@ -964,7 +1150,7 @@
               >
             </summary>
             <p class="text-slate-600 text-sm mt-4 leading-relaxed">
-              はい、もちろんです。スマホやタブレットからの24時間Web予約・キャンセル機能に加え、これまで通りの電話受付や窓口対面での予約もそのまま並行して受付・代理登録が可能です。
+              はい、もちろんです。スマホやタブレットからの24時間Web予約・キャンセル機能に加え、Pro版ではこれまで通りの電話受付や窓口対面での予約もそのまま並行して受付・代理登録が可能です。
             </p>
           </details>
 
@@ -981,44 +1167,45 @@
               >
             </summary>
             <p class="text-slate-600 text-sm mt-4 leading-relaxed">
-              はい、ご利用いただけます。予約票や一覧表を事前に印刷して紙台帳として管理する運用が可能なほか、万が一の回線障害時も個人のスマートフォンやタブレット（4G/5G回線）からアクセスして継続運用が可能です。
-            </p>
-          </details>
-
-          <details
-            class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 group"
-          >
-            <summary
-              class="font-bold cursor-pointer list-none flex justify-between items-center"
-            >
-              <span>Q. 無料お試し期間中に費用が発生することはありますか？</span>
-              <span
-                class="text-blue-600 group-open:rotate-180 transition-transform"
-                >▼</span
-              >
-            </summary>
-            <p class="text-slate-600 text-sm mt-4 leading-relaxed">
-              いいえ、一切発生いたしません。14日間すべての機能を無料でお試しいただけます。クレジット番号の登録も不要です。
+              はい、ご利用いただけます。Pro版では予約票や一覧表を事前に印刷して紙台帳として管理する運用が可能なほか、万が一の回線障害時も個人のスマートフォンやタブレット（4G/5G回線）からアクセスして継続運用が可能です。
             </p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- 問い合わせフォームセクション -->
+    <!-- 問い合わせ・お申し込みフォームセクション -->
     <section id="contact" class="py-16 bg-white">
       <div class="max-w-2xl mx-auto px-4">
         <div
           class="bg-slate-50 p-8 md:p-10 rounded-2xl shadow-sm border border-slate-200"
         >
           <h2 class="text-2xl font-bold text-center mb-2">
-            14日間無料お試し・お問い合わせ
+            お申し込み・お問い合わせ
           </h2>
           <p class="text-slate-600 text-sm text-center mb-8">
-            フォーム送信後、即座にお試し版の設定案内メールをお送りいたします。
+            Lite（無料版）をお選びいただくと、即座にライセンスキーと導入案内メールをお送りいたします。
           </p>
 
           <form id="lpForm" class="space-y-6">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2"
+                >ご希望のプラン <span class="text-red-500">*</span></label
+              >
+              <select
+                id="planSelect"
+                name="type"
+                class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition bg-white font-bold text-slate-800"
+              >
+                <option value="Lite（無料版）">
+                  施設予約システム Lite（0円・無期限・サポートなし）
+                </option>
+                <option value="Pro（買い切り版）">
+                  施設予約システム Pro（買い切り 49,800円・全機能＋サポート付き）
+                </option>
+              </select>
+            </div>
+
             <div>
               <label class="block text-sm font-semibold text-slate-700 mb-2"
                 >施設名・団体名 <span class="text-red-500">*</span></label
@@ -1110,7 +1297,7 @@
               id="submitBtn"
               class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl text-lg transition shadow-md disabled:bg-slate-400 disabled:cursor-not-allowed"
             >
-              14日間無料お試しを始める
+              この内容で申し込む
             </button>
           </form>
 
@@ -1119,8 +1306,8 @@
             <h3 class="text-xl font-bold text-slate-900 mb-2">
               お申し込みを受け付けました
             </h3>
-            <p class="text-slate-600 text-sm">
-              ご入力いただいたメールアドレスへ受付完了メールをお送りいたしました。<br />担当者より順次、体験版のご案内をさせていただきます。
+            <p class="text-slate-600 text-sm leading-relaxed">
+              ご入力いただいたメールアドレスへ受付完了およびご案内メールをお送りいたしました。<br />メールに記載の手順に沿ってセットアップをお進めください。
             </p>
           </div>
         </div>
@@ -1151,15 +1338,14 @@
           class="p-6 overflow-y-auto space-y-4 text-xs text-slate-600 leading-relaxed"
         >
           <p>
-            本サービス（施設利用予約システム PRO
-            お試し版を含む）のご利用にあたり、以下の利用規約および免責事項をご確認・ご同意いただく必要があります。
+            本サービス（施設利用予約システム Lite / Pro）のご利用にあたり、以下の利用規約および免責事項をご確認・ご同意いただく必要があります。
           </p>
 
           <h4 class="font-bold text-slate-800 text-sm">
             1. サービスの提供条件（現状有姿）
           </h4>
           <p>
-            本システムは「現状有姿」で提供されるものであり、提供者はその完全性、特定目的への適合性、継続性について保証を行うものではありません。
+            本システムは「現状有姿」で提供されるものであり、提供者はその完全性、特定目的への適合性、継続性について保証を行うものではありません。また、無償提供の「Lite版」には個別サポートは付帯せず、公開マニュアル・動画によるセルフ導入となります。
           </p>
 
           <h4 class="font-bold text-slate-800 text-sm">
@@ -1182,7 +1368,7 @@
             4. 利用停止・ライセンス失効
           </h4>
           <p class="mb-2">
-            利用者が以下のいずれかに該当すると当方が判断した場合、当方は事前の通知または催告を要することなく、本システムの利用権限（ライセンス）を一時停止、または無効化（アクセス権限の取り消し等）できるものとします。
+            利用者が以下のいずれかに該当すると当方が判断した場合、当方は事前の通知または催告を要することなく、本システムの利用権限（ライセンス）を一時停止、または無効化できるものとします。
           </p>
 
           <ol
@@ -1198,6 +1384,7 @@
           <p class="text-xs text-slate-500">
             なお、ライセンス無効化により利用者に生じた損害について、当方は一切の責任を負いません。
           </p>
+
           <h4 class="font-bold text-slate-800 text-sm mb-2">
             5. 著作権および禁止事項
           </h4>
@@ -1284,17 +1471,19 @@
               <tr>
                 <th class="py-2.5 font-bold text-slate-800">販売価格</th>
                 <td class="py-2.5">
-                  買い切りライセンス: 49,800円（税込 54,780円）
+                  Lite版：0円（無料・機能限定）<br />
+                  Pro版買い切りライセンス：49,800円（税込 54,780円）
                 </td>
               </tr>
               <tr>
                 <th class="py-2.5 font-bold text-slate-800">代金の支払時期</th>
-                <td class="py-2.5">無料体験終了後の本お申し込み時</td>
+                <td class="py-2.5">Pro版のお申し込み・請求書発行後</td>
               </tr>
               <tr>
                 <th class="py-2.5 font-bold text-slate-800">引き渡し時期</th>
                 <td class="py-2.5">
-                  お支払い確認後、即日〜2営業日以内にライセンスキーをメール送付
+                  Lite版：お申し込み後即時自動発行<br />
+                  Pro版：お支払い確認後、即日〜2営業日以内にライセンスキーをメール送付
                 </td>
               </tr>
               <tr>
@@ -1302,7 +1491,7 @@
                   返品・キャンセル
                 </th>
                 <td class="py-2.5">
-                  デジタルコンテンツの特性上、購入後の返金には原則応じかねます（14日間の無料お試しにて動作確認をご利用ください）
+                  デジタルコンテンツの特性上、Pro版購入後の返金には原則応じかねます（事前に無期限無料のLite版にて動作・使い勝手をご確認ください）
                 </td>
               </tr>
             </tbody>
@@ -1346,19 +1535,30 @@
           企画・開発: Cloud Knot クラウドノット（代表: 石堂 英治）/
           お問い合わせ: support@sisetsu489.com
         </p>
-        <p>&copy; 2026 施設利用予約システム PRO All Rights Reserved.</p>
+        <p>&copy; 2026 施設利用予約システム Lite / PRO All Rights Reserved.</p>
       </div>
     </footer>
 
     <script>
       const GAS_WEB_API_URL =
-        "https://script.google.com/macros/s/AKfycbwKKOIUsR1wfeQcD3NN_GHBaoQEBLTvVcC2-UK3XAS7ib1rs96CafvhvLayLKqjxQENfA/exec";
+        "https://script.google.com/macros/s/AKfycbxwjzmnJXHmMZoowu1b2fy1ubcYV-NLOhW9L8yeSdOXr5FXaA_E4J_SO1TSKDk5lfF4tQ/exec";
+
+      function selectPlanInForm(planValue) {
+        const sel = document.getElementById("planSelect");
+        if (sel) sel.value = planValue;
+      }
 
       function openModal(id) {
         document.getElementById(id).classList.remove("hidden");
       }
       function closeModal(id) {
         document.getElementById(id).classList.add("hidden");
+      }
+      function openScreenModal() {
+        document.getElementById("screenModal").classList.remove("hidden");
+      }
+      function closeScreenModal() {
+        document.getElementById("screenModal").classList.add("hidden");
       }
 
       document
@@ -1377,6 +1577,7 @@
           btn.textContent = "送信中...";
 
           const formData = {
+            type: this.type.value,
             facilityName: this.facilityName.value,
             name: this.name.value,
             email: this.email.value,
@@ -1387,6 +1588,9 @@
           try {
             const response = await fetch(GAS_WEB_API_URL, {
               method: "POST",
+              headers: {
+                "Content-Type": "text/plain;charset=utf-8",
+              },
               body: JSON.stringify(formData),
             });
 
@@ -1403,25 +1607,23 @@
                   (res.error || "時間をおいて再度お試しください。"),
               );
               btn.disabled = false;
-              btn.textContent = "14日間無料お試しを始める";
+              btn.textContent = "この内容で申し込む";
             }
           } catch (err) {
             alert(
               "通信エラーが発生しました。ネットワーク環境をご確認ください。",
             );
             btn.disabled = false;
-            btn.textContent = "14日間無料お試しを始める";
+            btn.textContent = "この内容で申し込む";
           }
         });
 
-      // 画像拡大モーダルを開く関数
       function openImageModal(imgEl) {
         if (!imgEl || !imgEl.src) return;
 
         var modal = document.getElementById("imageModal");
         var modalImg = document.getElementById("modalImg");
 
-        // もしモーダルHTMLが読み込まれていない場合は自動で一時生成
         if (!modal) {
           modal = document.createElement("div");
           modal.id = "imageModal";
@@ -1439,7 +1641,6 @@
         }
       }
 
-      // 拡大モーダルを閉じる関数
       function closeImageModal() {
         var modal = document.getElementById("imageModal");
         if (modal) {
@@ -1447,22 +1648,6 @@
         }
       }
 
-      // ESCキーで閉じる
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-          closeImageModal();
-        }
-      });
-
-      // 拡大モーダルを閉じる（画面どこをクリックしても閉じます）
-      function closeImageModal() {
-        var modal = document.getElementById("imageModal");
-        if (modal) {
-          modal.style.display = "none";
-        }
-      }
-
-      // ESCキーを押しても閉じられるようにする便利機能
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
           closeImageModal();
