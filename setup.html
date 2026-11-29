@@ -198,13 +198,69 @@
                   メニューから初期セットアップ（またはウェブアプリURLの起動）を実行し、Googleのアクセス承認画面が出たら<strong>「詳細」＞「（安全ではないページ）に移動」＞「許可」</strong>の順にすべてチェックを入れて承認します。
                 </li>
                 <li>
-                  初期設定画面が開いたら、先ほど認証した<strong
-                    >ライセンスキー（<code
-                      id="displayKeyInline"
-                      class="font-bold text-blue-700"
-                    ></code
-                    >）</strong
-                  >と施設情報を入力して保存すると、システムが起動します！
+                  初期設定画面（または管理ダッシュボードの「システム設定」タブ）が開いたら、先ほど認証した
+                  <strong>ライセンスキー</strong
+                  >と施設情報を入力して保存すると、ご契約プラン（Lite /
+                  Pro）が有効化されシステムが起動します！
+                  <div
+                    style="
+                      margin-top: 8px;
+                      padding: 10px 12px;
+                      background: #fffbeb;
+                      border: 1px solid #fcd34d;
+                      border-radius: 8px;
+                    "
+                  >
+                    <div
+                      style="
+                        font-size: 0.72rem;
+                        font-weight: bold;
+                        color: #92400e;
+                        margin-bottom: 4px;
+                      "
+                    >
+                      ⚠️
+                      コピー直後は「Lite（無料版）」の初期状態です。Pro版をご契約の方は必ず以下のキーを貼って保存してください：
+                    </div>
+                    <div
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        flex-wrap: wrap;
+                      "
+                    >
+                      <code
+                        id="displayKeyInline"
+                        class="font-bold text-blue-700"
+                        style="
+                          background: #ffffff;
+                          border: 1px solid #cbd5e1;
+                          padding: 4px 10px;
+                          border-radius: 6px;
+                          font-size: 0.85rem;
+                          user-select: all;
+                        "
+                      ></code>
+                      <button
+                        type="button"
+                        id="btnCopyVerifiedKey"
+                        onclick="copyVerifiedKey()"
+                        style="
+                          background: #d97706;
+                          color: #ffffff;
+                          font-size: 0.75rem;
+                          font-weight: bold;
+                          padding: 5px 12px;
+                          border-radius: 6px;
+                          border: none;
+                          cursor: pointer;
+                        "
+                      >
+                        📋 キーをコピー
+                      </button>
+                    </div>
+                  </div>
                 </li>
               </ol>
               <div class="pt-2">
@@ -306,6 +362,23 @@
           btn.disabled = false;
           btn.textContent = "ライセンスキーを認証して次へ進む";
         }
+      }
+
+      function copyVerifiedKey() {
+        const keyText = document
+          .getElementById("displayKeyInline")
+          .textContent.trim();
+        if (!keyText) return;
+        navigator.clipboard.writeText(keyText).then(() => {
+          const copyBtn = document.getElementById("btnCopyVerifiedKey");
+          if (copyBtn) {
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = "✅ コピーしました！";
+            setTimeout(() => {
+              copyBtn.textContent = orig;
+            }, 2000);
+          }
+        });
       }
     </script>
   </body>
