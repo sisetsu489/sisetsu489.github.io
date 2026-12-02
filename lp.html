@@ -1088,19 +1088,30 @@
         </p>
 
         <div class="grid md:grid-cols-2 gap-8 mb-8">
+          <!-- メイン左：1. 予約カレンダー画面 -->
           <div
             class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200"
           >
             <div
-              class="bg-slate-200 h-48 rounded-xl flex items-center justify-center text-slate-400 font-bold mb-4"
+              class="bg-slate-200 h-48 rounded-xl flex flex-col items-center justify-center text-slate-400 font-bold mb-4 overflow-hidden p-2"
             >
-              ［ 1. 利用者向け 予約カレンダー画面 ］
+              <img
+                src="reservationcalender.png"
+                alt="利用者向け 予約カレンダー画面"
+                class="zoomable-img max-h-36"
+                onclick="openImageModal(this)"
+              />
+              <p class="text-[11px] text-slate-500 mt-1 font-normal">
+                ※画像をクリックすると拡大します
+              </p>
             </div>
             <h3 class="font-bold text-lg mb-1">予約カレンダー画面</h3>
             <p class="text-slate-600 text-xs">
               空き時間を色分けで直感的に確認・選択可能です。
             </p>
           </div>
+
+          <!-- メイン右：2. 管理ダッシュボード（設定済み） -->
           <div
             class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200"
           >
@@ -1148,7 +1159,7 @@
           class="p-5 border-b border-slate-200 flex justify-between items-center bg-slate-50"
         >
           <h3 class="font-bold text-slate-800">
-            システム主要画面一覧（全6画面）
+            システム主要画面一覧（全6画面・クリックで拡大）
           </h3>
           <button
             type="button"
@@ -1161,44 +1172,71 @@
         <div
           class="p-6 overflow-y-auto grid sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs"
         >
+          <!-- 1. 予約カレンダー -->
           <div class="border rounded-xl p-3 bg-slate-50">
             <div
-              class="bg-slate-200 h-32 rounded-lg mb-2 flex items-center justify-center text-slate-400 font-bold"
+              class="bg-slate-200 h-32 rounded-lg mb-2 flex items-center justify-center overflow-hidden p-1.5"
             >
-              ［ カレンダー ］
+              <img
+                src="screen1_calendar.jpg"
+                alt="1. 予約カレンダー"
+                class="zoomable-img max-h-28"
+                onclick="openImageModal(this)"
+              />
             </div>
             <div class="font-bold text-slate-800 mb-1">1. 予約カレンダー</div>
             <div class="text-slate-500 text-[11px]">
               日・週・月ごとの空き枠表示
             </div>
           </div>
+
+          <!-- 2. 予約入力フォーム -->
           <div class="border rounded-xl p-3 bg-slate-50">
             <div
-              class="bg-slate-200 h-32 rounded-lg mb-2 flex items-center justify-center text-slate-400 font-bold"
+              class="bg-slate-200 h-32 rounded-lg mb-2 flex items-center justify-center overflow-hidden p-1.5"
             >
-              ［ 申込フォーム ］
+              <img
+                src="webreservation.png"
+                alt="2. 予約入力フォーム"
+                class="zoomable-img max-h-28"
+                onclick="openImageModal(this)"
+              />
             </div>
             <div class="font-bold text-slate-800 mb-1">2. 予約入力フォーム</div>
             <div class="text-slate-500 text-[11px]">
               必要事項の簡易入力・規約同意
             </div>
           </div>
+
+          <!-- 3. PCダッシュボード -->
           <div class="border rounded-xl p-3 bg-slate-50">
             <div
-              class="bg-slate-200 h-32 rounded-lg mb-2 flex items-center justify-center text-slate-400 font-bold"
+              class="bg-slate-200 h-32 rounded-lg mb-2 flex items-center justify-center overflow-hidden p-1.5"
             >
-              ［ 管理画面 ］
+              <img
+                src="reservationrecords.png"
+                alt="3. PCダッシュボード"
+                class="zoomable-img max-h-28"
+                onclick="openImageModal(this)"
+              />
             </div>
             <div class="font-bold text-slate-800 mb-1">3. PCダッシュボード</div>
             <div class="text-slate-500 text-[11px]">
               予約一覧・集計レポート表示
             </div>
           </div>
+
+          <!-- 4. 申請書・許可書・領収書印刷 -->
           <div class="border rounded-xl p-3 bg-slate-50">
             <div
-              class="bg-slate-200 h-32 rounded-lg mb-2 flex items-center justify-center text-slate-400 font-bold"
+              class="bg-slate-200 h-32 rounded-lg mb-2 flex items-center justify-center overflow-hidden p-1.5"
             >
-              ［ 帳票印刷 ］
+              <img
+                src="printing.png"
+                alt="4. 申請書・許可書・領収書印刷"
+                class="zoomable-img max-h-28"
+                onclick="openImageModal(this)"
+              />
             </div>
             <div class="font-bold text-slate-800 mb-1">
               4. 申請書・許可書・領収書印刷
@@ -1207,22 +1245,36 @@
               ワンクリック一括印刷（Pro版）
             </div>
           </div>
+
+          <!-- 5. スマホ最適化画面 -->
           <div class="border rounded-xl p-3 bg-slate-50">
             <div
-              class="bg-slate-200 h-32 rounded-lg mb-2 flex items-center justify-center text-slate-400 font-bold"
+              class="bg-slate-200 h-32 rounded-lg mb-2 flex items-center justify-center overflow-hidden p-1.5"
             >
-              ［ スマホ画面 ］
+              <img
+                src="screen5_mobile.jpg"
+                alt="5. スマホ最適化画面"
+                class="zoomable-img max-h-28"
+                onclick="openImageModal(this)"
+              />
             </div>
             <div class="font-bold text-slate-800 mb-1">5. スマホ最適化画面</div>
             <div class="text-slate-500 text-[11px]">
               現場モバイルからの直接アクセス
             </div>
           </div>
+
+          <!-- 6. 時間刻み・Googleカレンダー設定 -->
           <div class="border rounded-xl p-3 bg-slate-50">
             <div
-              class="bg-slate-200 h-32 rounded-lg mb-2 flex items-center justify-center text-slate-400 font-bold"
+              class="bg-slate-200 h-32 rounded-lg mb-2 flex items-center justify-center overflow-hidden p-1.5"
             >
-              ［ 設定画面 ］
+              <img
+                src="screen6_settings.jpg"
+                alt="6. 時間刻み・Googleカレンダー設定"
+                class="zoomable-img max-h-28"
+                onclick="openImageModal(this)"
+              />
             </div>
             <div class="font-bold text-slate-800 mb-1">
               6. 時間刻み・Googleカレンダー設定
