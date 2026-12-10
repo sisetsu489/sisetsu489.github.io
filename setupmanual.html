@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      導入施設向け お申込みから初期セットアップまでの手順書｜施設予約システム
+    </title>
+    <style>
+      :root {
+        --primary: #1d4ed8;
+        --primary-dark: #1e3a8a;
+        --primary-light: #eff6ff;
+        --accent: #059669;
+        --accent-light: #ecfdf5;
+        --warn-bg: #fffbeb;
+        --warn-border: #f59e0b;
+        --warn-text: #92400e;
+        --danger-bg: #fef2f2;
+        --danger-border: #ef4444;
+        --danger-text: #991b1b;
+        --text-main: #1e293b;
+        --text-sub: #475569;
+        --border: #cbd5e1;
+        --bg-page: #f1f5f9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family:
+          "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", "Yu Gothic",
+          sans-serif;
+        background: var(--bg-page);
+        color: var(--text-main);
+        line-height: 1.75;
+        font-size: 15px;
+      }
+
+      /* ヘッダー */
+      .hero-header {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        color: #ffffff;
+        padding: 40px 20px 36px;
+        text-align: center;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 4px 14px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: bold;
+        letter-spacing: 0.04em;
+        margin-bottom: 12px;
+      }
+
+      .hero-header h1 {
+        margin: 0 0 12px;
+        font-size: 1.75rem;
+        line-height: 1.4;
+      }
+
+      .hero-lead {
+        max-width: 760px;
+        margin: 0 auto 18px;
+        color: #e2e8f0;
+        font-size: 0.95rem;
+      }
+
+      .hero-meta {
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .meta-pill {
+        background: #ffffff;
+        color: #0f172a;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 0.83rem;
+        font-weight: bold;
+      }
+
+      /* メインコンテナ */
+      .container {
+        max-width: 920px;
+        margin: 24px auto 60px;
+        padding: 0 16px;
+      }
+
+      /* 目次カード */
+      .toc-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 22px 24px;
+        margin-bottom: 28px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      }
+
+      .toc-title {
+        margin: 0 0 12px;
+        font-size: 1.05rem;
+        color: var(--primary-dark);
+        border-bottom: 2px solid var(--primary-light);
+        padding-bottom: 8px;
+      }
+
+      .toc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 8px 18px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .toc-grid a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--text-main);
+        font-size: 0.9rem;
+        padding: 6px 10px;
+        border-radius: 6px;
+        transition: background 0.15s;
+      }
+
+      .toc-grid a:hover {
+        background: var(--primary-light);
+        color: var(--primary);
+      }
+
+      .toc-phase {
+        font-size: 0.72rem;
+        font-weight: bold;
+        background: var(--primary-light);
+        color: var(--primary);
+        padding: 2px 7px;
+        border-radius: 4px;
+        white-space: nowrap;
+      }
+
+      /* フェーズ見出し */
+      .phase-banner {
+        background: #1e293b;
+        color: #ffffff;
+        padding: 12px 18px;
+        border-radius: 10px;
+        margin: 36px 0 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .phase-banner h2 {
+        margin: 0;
+        font-size: 1.15rem;
+      }
+
+      .phase-time {
+        font-size: 0.8rem;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 3px 10px;
+        border-radius: 999px;
+      }
+
+      /* ステップカード */
+      .step-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 22px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      }
+
+      .step-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid #f1f5f9;
+        padding-bottom: 12px;
+      }
+
+      .step-num {
+        flex-shrink: 0;
+        background: var(--primary);
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 0.85rem;
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-top: 2px;
+      }
+
+      .step-title {
+        margin: 0;
+        font-size: 1.15rem;
+        color: #0f172a;
+        line-height: 1.45;
+      }
+
+      .step-body p {
+        margin: 0 0 12px;
+      }
+
+      .action-list {
+        margin: 10px 0 14px;
+        padding-left: 22px;
+      }
+
+      .action-list li {
+        margin-bottom: 6px;
+      }
+
+      /* コールアウト（注意・ポイント・重要） */
+      .callout {
+        padding: 14px 16px;
+        border-radius: 8px;
+        margin: 14px 0;
+        font-size: 0.9rem;
+        line-height: 1.65;
+      }
+
+      .callout-title {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .callout-info {
+        background: var(--primary-light);
+        border-left: 4px solid var(--primary);
+        color: #1e3a8a;
+      }
+
+      .callout-warn {
+        background: var(--warn-bg);
+        border-left: 4px solid var(--warn-border);
+        color: var(--warn-text);
+      }
+
+      .callout-danger {
+        background: var(--danger-bg);
+        border-left: 4px solid var(--danger-border);
+        color: var(--danger-text);
+      }
+
+      .callout-success {
+        background: var(--accent-light);
+        border-left: 4px solid var(--accent);
+        color: #065f46;
+      }
+
+      /* スクリーンショット表示枠 */
+      .shot-figure {
+        margin: 16px 0 6px;
+        text-align: center;
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 14px;
+      }
+
+      .shot-figure img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 6px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        cursor: zoom-in;
+        transition: transform 0.15s;
+      }
+
+      .shot-figure img:hover {
+        transform: scale(1.005);
+      }
+
+      .shot-caption {
+        margin-top: 8px;
+        font-size: 0.8rem;
+        color: var(--text-sub);
+      }
+
+      .shot-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 14px;
+        margin: 16px 0 6px;
+      }
+
+      .shot-grid-2 .shot-figure {
+        margin: 0;
+      }
+
+      code.inline-code {
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 0.88em;
+        color: #0f172a;
+      }
+
+      /* 完了・サポートフッター */
+      .footer-box {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 24px;
+        text-align: center;
+        margin-top: 32px;
+      }
+
+      .btn-link {
+        display: inline-block;
+        background: var(--primary);
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: bold;
+        padding: 11px 22px;
+        border-radius: 8px;
+        margin: 6px;
+        font-size: 0.92rem;
+      }
+
+      .btn-link:hover {
+        background: var(--primary-dark);
+      }
+
+      .btn-link.secondary {
+        background: #475569;
+      }
+
+      /* ライトボックス（画像拡大モーダル） */
+      .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.85);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        cursor: zoom-out;
+      }
+
+      .lightbox.active {
+        display: flex;
+      }
+
+      .lightbox img {
+        max-width: 96%;
+        max-height: 94vh;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        background: #fff;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+        .step-card {
+          break-inside: avoid;
+          box-shadow: none;
+          border: 1px solid #cbd5e1;
+        }
+        .lightbox {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ヘッダー -->
+    <header class="hero-header">
+      <div class="hero-badge">導入施設様向け 初期導入ガイド</div>
+      <h1>お申込みから初期セットアップまでの手順書</h1>
+      <p class="hero-lead">
+        このたびは「施設予約システム」の導入をご検討いただき誠にありがとうございます。<br />
+        本マニュアルでは、オンラインでのお申込みから、お客様のGoogleドライブへのシステム構築、そして安全かつスムーズに運用を開始していただくまでの全手順を画面付きでご案内します。
+      </p>
+      <div class="hero-meta">
+        <span class="meta-pill">⏱ 所要時間：約15〜20分</span>
+        <span class="meta-pill">💻 推奨環境：パソコン（Google Chrome）</span>
+        <span class="meta-pill">🔑 必要なもの：Googleアカウント</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 事前準備の案内 -->
+      <div class="callout callout-warn">
+        <span class="callout-title"
+          >⚠️
+          セットアップを始める前の重要なお願い（Googleアカウントについて）</span
+        >
+        Google Chrome で複数の Google
+        アカウント（個人用と施設用など）に同時ログインしていると、Google
+        の仕様により途中のアクセス承認画面でエラーになる場合があります。<br />
+        確実に導入するため、<strong
+          >Chrome
+          の「シークレットウィンドウ（プライベートブラウザ）」を開き、システムを設置したい施設用の
+          Google アカウント 1つだけでログインした状態</strong
+        >で操作を進めていただくことを強くおすすめします。
+      </div>
+
+      <!-- 目次 -->
+      <nav class="toc-card" aria-label="目次">
+        <h2 class="toc-title">📋 セットアップの全体ステップ（全19ステップ）</h2>
+        <ul class="toc-grid">
+          <li>
+            <a href="#step1"
+              ><span class="toc-phase">STEP 1-2</span
+              >お申込み・ライセンスキー受信</a
+            >
+          </li>
+          <li>
+            <a href="#step3"
+              ><span class="toc-phase">STEP 3-5</span
+              >ライセンス認証・ドライブへ複製</a
+            >
+          </li>
+          <li>
+            <a href="#step6"
+              ><span class="toc-phase">STEP 6-9</span>Apps Script
+              起動・ウェブアプリ設定</a
+            >
+          </li>
+          <li>
+            <a href="#step10"
+              ><span class="toc-phase">STEP 10-14</span
+              >Googleアクセス権限の承認・URL起動</a
+            >
+          </li>
+          <li>
+            <a href="#step15"
+              ><span class="toc-phase">STEP 15-17</span
+              >初期セットアップ情報の入力・保存</a
+            >
+          </li>
+          <li>
+            <a href="#step18"
+              ><span class="toc-phase">STEP 18-19</span
+              >管理者ログイン・セットアップ完了</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <!-- ============================================================== -->
+      <!-- フェーズ1：お申込みとライセンスキーの受け取り -->
+      <!-- ============================================================== -->
+      <div class="phase-banner">
+        <h2>フェーズ1：お申込みとライセンスキーの受け取り</h2>
+        <span class="phase-time">所要目安：約3分</span>
+      </div>
+
+      <!-- STEP 1 -->
+      <section class="step-card" id="step1">
+        <div class="step-header">
+          <span class="step-num">STEP 1</span>
+          <h3 class="step-title">
+            公式サイトの「お申し込み・お問い合わせ」フォームから申し込む
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            公式ページの「お申し込み・お問い合わせ」フォームを開き、必要事項を入力して送信してください。
+          </p>
+          <ul class="action-list">
+            <li>
+              <strong>ご希望のプラン</strong>：「施設予約システム
+              Lite（0円・無期限・サポートなし）」または「Pro（買い切り版）」を選択します。
+            </li>
+            <li>
+              <strong>施設名・団体名</strong
+              >：実際にシステムで利用する正式な施設名をご入力ください（後の初期セットアップ画面でも同じ名称を入力します）。
+            </li>
+            <li>
+              <strong>ご担当者様お名前・メールアドレス・電話番号</strong
+              >：ライセンスキーの送付先となる連絡先を入力します。
+            </li>
+            <li>
+              利用規約・免責事項および特定商取引法に基づく表記に同意のチェックを入れ、<strong>「Lite（無料・無期限）を申し込む」</strong>ボタンを押します。
+            </li>
+          </ul>
+          <figure class="shot-figure">
+            <img
+              src="images/setup01.png"
+              alt="お申し込み・お問い合わせフォーム画面"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図1：お申し込み・お問い合わせフォーム（クリックで拡大）
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="step-card" id="step2">
+        <div class="step-header">
+          <span class="step-num">STEP 2</span>
+          <h3 class="step-title">
+            返信メールからライセンスキーをコピーし、セットアップ画面を開く
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            お申し込み完了後、ご入力いただいたメールアドレス宛に運営事務局から自動返信メールが届きます（Lite版は即座に届きます）。
+          </p>
+          <ul class="action-list">
+            <li>
+              メール本文内の枠内に記載されている<strong
+                >ライセンスキー（例：<code class="inline-code"
+                  >LITE-XXXX-XXXX-XXXX</code
+                >）</strong
+              >をコピーします。
+            </li>
+            <li>
+              メール内の<strong
+                >「▼
+                1クリック自動セットアップ画面（https://sisetsu489.github.io/setup.html）」</strong
+              >のURLをクリックしてセットアップ画面を開きます。
+            </li>
+          </ul>
+          <div class="callout callout-info">
+            <span class="callout-title">💡 トライアル特典について</span>
+            Lite（無料版）でお申し込みいただいた場合も、初回セットアップ完了日から<strong>30日間はすべてのPro機能（部屋数無制限・帳票印刷・窓口代理予約・CSV出力等）を無料でお試し</strong>いただけます。
+          </div>
+          <figure class="shot-figure">
+            <img
+              src="images/setup02.png"
+              alt="ライセンスキー発行のお知らせメール"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図2：ライセンスキー発行のお知らせメール（赤枠のキーとURLを使用します）
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- フェーズ2：ライセンス認証とシステムのコピー作成 -->
+      <!-- ============================================================== -->
+      <div class="phase-banner">
+        <h2>フェーズ2：ライセンス認証とGoogleドライブへのシステム作成</h2>
+        <span class="phase-time">所要目安：約3分</span>
+      </div>
+
+      <!-- STEP 3 -->
+      <section class="step-card" id="step3">
+        <div class="step-header">
+          <span class="step-num">STEP 3</span>
+          <h3 class="step-title">
+            1クリック自動セットアップ画面でライセンス認証を行う
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            「1クリック自動セットアップ」画面が立ち上がります。手順2でメールからコピーしたライセンスキーを入力欄に貼り付け（ペースト）し、青いボタン<strong>「ライセンスキーを認証して次へ進む」</strong>をクリックしてください。
+          </p>
+          <figure class="shot-figure">
+            <img
+              src="images/setup03.png"
+              alt="1クリック自動セットアップ ライセンス認証画面"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図3：ライセンスキーを入力して認証を実行
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="step-card" id="step4">
+        <div class="step-header">
+          <span class="step-num">STEP 4</span>
+          <h3 class="step-title">
+            「Googleドライブにシステムを作成する（コピー作成）」をクリックする
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            ライセンス認証に成功すると、ご契約施設・団体名が表示され、緑色のボタンが有効になります。画面中央の<strong>「Googleドライブにシステムを作成する（コピー作成）」</strong>をクリックしてください。
+          </p>
+          <figure class="shot-figure">
+            <img
+              src="images/setup04.png"
+              alt="Googleドライブへ専用システムを複製する画面"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図4：緑色の「Googleドライブにシステムを作成する（コピー作成）」ボタンをクリック
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- STEP 5 -->
+      <section class="step-card" id="step5">
+        <div class="step-header">
+          <span class="step-num">STEP 5</span>
+          <h3 class="step-title">
+            「ドキュメントのコピー」画面で「コピーを作成」を押す
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Google
+            スプレッドシートの「ドキュメントのコピー」確認画面が表示されます。青いボタン<strong>「コピーを作成」</strong>をクリックして次に進みます。
+          </p>
+          <p>
+            これにより、お客様の Google
+            ドライブ内に専用の施設予約システム（スプレッドシートおよび予約プログラム一式）が複製されます。コピー完了まで数秒〜10秒ほどお待ちください。
+          </p>
+          <figure class="shot-figure">
+            <img
+              src="images/setup05.png"
+              alt="ドキュメントのコピー確認画面"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図5：「コピーを作成」をクリックして専用システムを複製
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- フェーズ3：Apps Script の公開設定（ウェブアプリ化） -->
+      <!-- ============================================================== -->
+      <div class="phase-banner">
+        <h2>フェーズ3：スプレッドシートからのウェブアプリ公開設定</h2>
+        <span class="phase-time">所要目安：約5分</span>
+      </div>
+
+      <!-- STEP 6 -->
+      <section class="step-card" id="step6">
+        <div class="step-header">
+          <span class="step-num">STEP 6</span>
+          <h3 class="step-title">
+            スプレッドシートの「拡張機能」から「Apps Script」を開く
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            コピーが完了すると、<strong
+              >「コピー 〜 設備予約クラウド マスター」</strong
+            >というスプレッドシートが開きます。
+          </p>
+          <p>
+            画面上部メニューの<strong>「拡張機能」</strong>をクリックし、表示されたメニューから<strong
+              >「Apps Script」</strong
+            >をクリックしてください。
+          </p>
+          <figure class="shot-figure">
+            <img
+              src="images/setup06.png"
+              alt="スプレッドシートの拡張機能からApps Scriptを選択"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図6：メニューバー「拡張機能」＞「Apps Script」をクリック
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- STEP 7 -->
+      <section class="step-card" id="step7">
+        <div class="step-header">
+          <span class="step-num">STEP 7</span>
+          <h3 class="step-title">
+            Apps Script
+            エディタの「デプロイ」から「デプロイを管理」をクリックする
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            新しいタブでプログラム画面（Apps Script
+            エディター）が開きます。<strong>画面内のプログラムコードは一切変更せず</strong>、画面右上の青いボタン<strong>「デプロイ」＞「デプロイを管理」</strong>をクリックしてください。
+          </p>
+          <figure class="shot-figure">
+            <img
+              src="images/setup07.png"
+              alt="Apps Scriptエディタのデプロイメニュー"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図7：右上の「デプロイ」＞「デプロイを管理」をクリック
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- STEP 8 -->
+      <section class="step-card" id="step8">
+        <div class="step-header">
+          <span class="step-num">STEP 8</span>
+          <h3 class="step-title">「デプロイメントの作成」をクリックする</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            「デプロイを管理」ダイアログが開きます。中央に表示されている<strong>「デプロイメントの作成」</strong>ボタンをクリックしてください。
+          </p>
+          <figure class="shot-figure">
+            <img
+              src="images/setup08.png"
+              alt="デプロイメントの作成画面"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図8：「デプロイメントの作成」をクリック
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- STEP 9 -->
+      <section class="step-card" id="step9">
+        <div class="step-header">
+          <span class="step-num">STEP 9</span>
+          <h3 class="step-title">
+            実行ユーザーとアクセス権限を設定して「デプロイ」をクリックする
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            左上の種類の選択（歯車アイコン）で「ウェブアプリ」が選ばれていることを確認し、以下の2項目を必ず図の通りに設定してから右下の青いボタン<strong>「デプロイ」</strong>をクリックします（説明欄は空欄のままで構いません）。
+          </p>
+          <ul class="action-list">
+            <li>
+              <strong>次のユーザーとして実行</strong
+              >：<strong>自分</strong>（お客様の Google アカウント）
+            </li>
+            <li>
+              <strong>アクセスできるユーザー</strong>：<strong>全員</strong>
+            </li>
+          </ul>
+          <div class="callout callout-danger">
+            <span class="callout-title"
+              >⚠️
+              重要：「アクセスできるユーザー」は必ず「全員」にしてください</span
+            >
+            「自分のみ」のままだと、利用者の予約画面や施設スタッフ用のURLが開けません。<br />
+            なお、システム内の施設データや管理画面は、このあと設定する<strong>「ライセンスキー」と「管理者パスワード」によって厳重に保護</strong>されますのでご安心ください。
+          </div>
+          <figure class="shot-figure">
+            <img
+              src="images/setup09.png"
+              alt="デプロイ設定画面（アクセスできるユーザー：全員）"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図9：「アクセスできるユーザー」を「全員」にして「デプロイ」をクリック
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- フェーズ4：Googleアクセス権限の承認とウェブアプリ起動 -->
+      <!-- ============================================================== -->
+      <div class="phase-banner">
+        <h2>フェーズ4：Googleアクセス権限の承認（初回のみ）</h2>
+        <span class="phase-time">所要目安：約2分</span>
+      </div>
+
+      <!-- STEP 10 -->
+      <section class="step-card" id="step10">
+        <div class="step-header">
+          <span class="step-num">STEP 10</span>
+          <h3 class="step-title">「アクセスを承認」をクリックする</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            初回デプロイ時は、お客様の Google
+            ドライブやカレンダーと連携するための確認画面が表示されます。青いボタン<strong>「アクセスを承認」</strong>をクリックしてください。
+          </p>
+          <p>
+            ※ アカウント選択画面が表示された場合は、システムを設置するご自身の
+            Google アカウントをクリックして選択してください。
+          </p>
+          <figure class="shot-figure">
+            <img
+              src="images/setup10.png"
+              alt="アクセスを承認ボタンの画面"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図10：「アクセスを承認」をクリック
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- STEP 11 -->
+      <section class="step-card" id="step11">
+        <div class="step-header">
+          <span class="step-num">STEP 11</span>
+          <h3 class="step-title">
+            警告画面で左下の「Go to 予約管理システム (unsafe)」をクリックする
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            「Google hasn't verified this app（このアプリは Google
+            で確認されていません）」という警告画面が表示されます。
+          </p>
+          <div class="callout callout-info">
+            <span class="callout-title">🛡️ なぜこの警告が出るのですか？</span>
+            本システムはクラウド共有ではなく、<strong
+              >お客様の Google
+              ドライブ内に複製されたお客様専用のプログラム</strong
+            >として動作するため、Google
+            仕様上この確認画面が必ず一度表示されます。外部にデータが送信されるものではありませんので安心してそのままお進みください。
+          </div>
+          <p>
+            左下の<strong>「詳細（Advanced）」</strong>をクリックすると下部にリンクが現れますので、赤枠の<strong
+              >「Go to 予約管理システム
+              (unsafe)（予約管理システム（安全ではないページ）に移動）」</strong
+            >をクリックしてください。
+          </p>
+          <figure class="shot-figure">
+            <img
+              src="images/setup11.png"
+              alt="Google未確認アプリの警告画面と移動リンク"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図11：「詳細」を開き「Go to 予約管理システム (unsafe)」をクリック
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- STEP 12 -->
+      <section class="step-card" id="step12">
+        <div class="step-header">
+          <span class="step-num">STEP 12</span>
+          <h3 class="step-title">
+            「Select all（すべて選択）」にチェックを入れる
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            「予約管理システム wants access to your Google Account（Google
+            アカウントへのアクセスを求めています）」という画面が表示されます。
+          </p>
+          <p>
+            スプレッドシートへの予約記録や予約完了メールの自動送信を正常に動作させるため、一番上の<strong
+              >「Select all（すべて選択）」</strong
+            >のチェックボックスをクリックして全項目にチェックを入れてください。
+          </p>
+          <figure class="shot-figure">
+            <img
+              src="images/setup12.png"
+              alt="Select all（すべて選択）チェック画面"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図12：「Select all」にチェックを入れる
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- STEP 13 -->
+      <section class="step-card" id="step13">
+        <div class="step-header">
+          <span class="step-num">STEP 13</span>
+          <h3 class="step-title">
+            画面を下にスクロールして「Continue（続行）」をクリックする
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            すべての権限に青いチェックが入っていることを確認し、画面一番下までスクロールして右下の青いボタン<strong>「Continue（続行／許可）」</strong>をクリックしてください。
+          </p>
+          <figure class="shot-figure">
+            <img
+              src="images/setup13.png"
+              alt="Continueボタンのクリック画面"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図13：右下の「Continue」をクリックして承認を完了
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- STEP 14 -->
+      <section class="step-card" id="step14">
+        <div class="step-header">
+          <span class="step-num">STEP 14</span>
+          <h3 class="step-title">
+            発行された「ウェブアプリのURL」をクリックする
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            デプロイが完了すると、「ウェブアプリ」欄に専用のURL（<code
+              class="inline-code"
+              >https://script.google.com/macros/s/.../exec</code
+            >）が発行されます。
+          </p>
+          <p>
+            この<strong>URLをクリック</strong>すると、新しいタブでお客様専用の施設予約システムが起動します（※
+            このURLがシステムのログイン・予約受付URLになりますので、ブックマーク登録をおすすめします）。
+          </p>
+          <figure class="shot-figure">
+            <img
+              src="images/setup14.png"
+              alt="ウェブアプリURLの発行画面"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図14：赤枠内の「ウェブアプリ URL」をクリックしてシステムを起動
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- フェーズ5：初期セットアップ情報の入力と起動確認 -->
+      <!-- ============================================================== -->
+      <div class="phase-banner">
+        <h2>フェーズ5：初期セットアップ情報の入力と運用開始</h2>
+        <span class="phase-time">所要目安：約3分</span>
+      </div>
+
+      <!-- STEP 15 -->
+      <section class="step-card" id="step15">
+        <div class="step-header">
+          <span class="step-num">STEP 15</span>
+          <h3 class="step-title">
+            初期セットアップ画面で施設情報・管理者パスワード・ライセンスコードを入力する
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            初めてシステムを開くと、「🚀 施設利用予約システム
+            初期セットアップ」画面が立ち上がります。まずは以下の必須項目を入力し、その他の項目（開館時刻・閉館時刻・部屋一覧など）は初期状態のままでも構いませんので入力して保存します（後から管理画面の「システム設定」でいつでも変更できます）。
+          </p>
+          <ul class="action-list">
+            <li>
+              <strong>① 施設・センター名称</strong>：STEP 1
+              のお申し込み時に入力した施設名と<strong>まったく同じ名称</strong>を入力してください。
+            </li>
+            <li>
+              <strong>① 代表電話番号</strong
+              >：施設のお問い合わせ先電話番号を入力します。
+            </li>
+            <li>
+              <strong>④ 管理者パスワード</strong>：管理者（<code
+                class="inline-code"
+                >admin</code
+              >）でログインする際のパスワード（英数字4文字以上）を決めて入力します。
+            </li>
+            <li>
+              <strong>⑤ ライセンスコード</strong>：STEP 2
+              のメールで届いたライセンスキー（<code class="inline-code"
+                >LITE-XXXX-...</code
+              >
+              または
+              <code class="inline-code">PRO-XXXX-...</code>）を貼り付けます。
+            </li>
+          </ul>
+          <p>
+            入力が終わったら、一番下の青いボタン<strong>「設定を保存してシステムを開始する」</strong>をクリックしてください。
+          </p>
+          <div class="shot-grid-2">
+            <figure class="shot-figure">
+              <img
+                src="images/setup15-1.png"
+                alt="初期セットアップ画面 上部（施設基本情報）"
+                onclick="openLightbox(this.src)"
+              />
+              <figcaption class="shot-caption">
+                図15-1：施設・センター名称と代表電話番号を入力
+              </figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <img
+                src="images/setup15-2.png"
+                alt="初期セットアップ画面 下部（パスワード・ライセンスコード）"
+                onclick="openLightbox(this.src)"
+              />
+              <figcaption class="shot-caption">
+                図15-2：管理者パスワードとライセンスコードを入力して保存
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 16 -->
+      <section class="step-card" id="step16">
+        <div class="step-header">
+          <span class="step-num">STEP 16</span>
+          <h3 class="step-title">
+            「同名スプレッドシートの確認」が出た場合の選択方法
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Google
+            ドライブ内に同じ施設名のスプレッドシートがすでに存在する場合、「⚠️
+            同名スプレッドシートの確認」ダイアログが表示されます。
+          </p>
+          <p>
+            新規でセットアップを開始する場合は、オレンジ色のボタン<strong>「既存データは引き継がず、古いファイルを『【旧バックアップ】』に退避して新規開始する」</strong>を選択してください（※
+            再セットアップで過去の部屋・会員・予約データを引き継ぎたい場合は上の青いボタンを選択します）。
+          </p>
+          <figure class="shot-figure">
+            <img
+              src="images/setup16.png"
+              alt="同名スプレッドシートの確認ダイアログ"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図16：新規開始時はオレンジ色の「既存データは引き継がず〜」を選択
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- STEP 17 -->
+      <section class="step-card" id="step17">
+        <div class="step-header">
+          <span class="step-num">STEP 17</span>
+          <h3 class="step-title">
+            セットアップ完了メッセージの「OK」をクリックする
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            「ライセンス認証および初期セットアップが完了しました！」というダイアログが表示されます。青い<strong>「OK」</strong>ボタンをクリックしてログイン画面へ進みます。
+          </p>
+          <figure class="shot-figure">
+            <img
+              src="images/setup17.png"
+              alt="セットアップ完了ダイアログ"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図17：「OK」をクリックしてログイン画面へ
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- STEP 18 -->
+      <section class="step-card" id="step18">
+        <div class="step-header">
+          <span class="step-num">STEP 18</span>
+          <h3 class="step-title">管理者アカウントでログインする</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            貴施設専用のログイン画面が表示されます。STEP 15
+            で設定した管理者情報でログインしてください。
+          </p>
+          <ul class="action-list">
+            <li>
+              <strong>ユーザーID</strong>：<code class="inline-code">admin</code
+              >（初期入力されています）
+            </li>
+            <li>
+              <strong>パスワード</strong>：STEP 15
+              で設定した管理者パスワードを入力
+            </li>
+          </ul>
+          <p>
+            入力後、青い<strong>「ログイン」</strong>ボタンをクリックします。
+          </p>
+          <figure class="shot-figure">
+            <img
+              src="images/setup18.png"
+              alt="施設予約システム ログイン画面"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図18：ユーザーID「admin」と設定したパスワードでログイン
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- STEP 19 -->
+      <section class="step-card" id="step19">
+        <div class="step-header">
+          <span class="step-num">STEP 19</span>
+          <h3 class="step-title">
+            管理者ダッシュボードの表示（セットアップ完了！）
+          </h3>
+        </div>
+        <div class="step-body">
+          <p>
+            「管理者ダッシュボード」が表示されたら、<strong>すべての初期セットアップは完了</strong>です！大変お疲れ様でした。
+          </p>
+          <div class="callout callout-success">
+            <span class="callout-title"
+              >🎉 次のステップ（運用開始に向けて）</span
+            >
+            ダッシュボードの<strong>「⚙ システム設定」</strong
+            >から、施設の所在地・利用規約・貸出備品・予約可能期間などの詳細設定を行うことができます。また、画面右上の<strong
+              >「📖 操作マニュアル」</strong
+            >から、窓口受付や利用者向け画面の使い方をご確認いただけます。
+          </div>
+          <figure class="shot-figure">
+            <img
+              src="images/setup19.png"
+              alt="管理者ダッシュボード画面"
+              onclick="openLightbox(this.src)"
+            />
+            <figcaption class="shot-caption">
+              図19：管理者ダッシュボードが表示されれば導入完了です
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- フッター -->
+      <footer class="footer-box">
+        <p style="margin: 0 0 12px; font-weight: bold; font-size: 1.05rem">
+          セットアップは完了しましたか？
+        </p>
+        <p style="margin: 0 0 18px; color: var(--text-sub); font-size: 0.9rem">
+          1クリック自動セットアップ画面やトップページへ戻る場合は、以下のボタンをご利用ください。
+        </p>
+        <a href="https://sisetsu489.github.io/setup.html" class="btn-link"
+          >🚀 1クリック自動セットアップ画面へ</a
+        >
+        <a
+          href="https://sisetsu489.github.io/lp.html"
+          class="btn-link secondary"
+          >🏠 施設予約システム トップページへ</a
+        >
+      </footer>
+    </main>
+
+    <!-- 画像拡大ライトボックス -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+      <img id="lightboxImg" src="" alt="拡大画像" />
+    </div>
+
+    <script>
+      function openLightbox(src) {
+        var lb = document.getElementById("lightbox");
+        var img = document.getElementById("lightboxImg");
+        if (lb && img) {
+          img.src = src;
+          lb.classList.add("active");
+        }
+      }
+      function closeLightbox() {
+        var lb = document.getElementById("lightbox");
+        if (lb) lb.classList.remove("active");
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeLightbox();
+      });
+    </script>
+  </body>
+</html>
