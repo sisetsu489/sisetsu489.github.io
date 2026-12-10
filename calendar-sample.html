@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      施設空き状況カレンダー（Googleカレンダー連携サンプル）｜〇〇コミュニティセンター
+    </title>
+    <style>
+      :root {
+        --primary: #1d4ed8;
+        --primary-dark: #1e3a8a;
+        --primary-light: #eff6ff;
+        --accent: #059669;
+        --text-main: #1e293b;
+        --text-sub: #475569;
+        --border: #cbd5e1;
+        --bg-page: #f8fafc;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family:
+          "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", "Yu Gothic",
+          sans-serif;
+        background: var(--bg-page);
+        color: var(--text-main);
+        line-height: 1.7;
+      }
+
+      /* デモ用トップバー */
+      .demo-ribbon {
+        background: #0f172a;
+        color: #f8fafc;
+        font-size: 0.82rem;
+        padding: 8px 16px;
+        text-align: center;
+        border-bottom: 2px solid #3b82f6;
+      }
+
+      .demo-ribbon span {
+        background: #2563eb;
+        color: #fff;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-weight: bold;
+        margin-right: 6px;
+        font-size: 0.75rem;
+      }
+
+      /* 架空の施設ホームページヘッダー */
+      .site-header {
+        background: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 16px 24px;
+      }
+
+      .site-header-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .facility-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .facility-logo {
+        width: 40px;
+        height: 40px;
+        background: var(--primary);
+        color: #fff;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.1rem;
+      }
+
+      .facility-name {
+        margin: 0;
+        font-size: 1.15rem;
+        color: #0f172a;
+      }
+
+      .facility-sub {
+        font-size: 0.78rem;
+        color: var(--text-sub);
+      }
+
+      .header-cta {
+        display: inline-block;
+        background: var(--accent);
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.88rem;
+        padding: 10px 18px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(5, 150, 105, 0.25);
+        transition: opacity 0.15s;
+      }
+
+      .header-cta:hover {
+        opacity: 0.9;
+      }
+
+      /* メインコンテンツ */
+      .container {
+        max-width: 1040px;
+        margin: 28px auto 60px;
+        padding: 0 16px;
+      }
+
+      .page-title-box {
+        margin-bottom: 20px;
+      }
+
+      .page-title-box h2 {
+        margin: 0 0 6px;
+        font-size: 1.45rem;
+        color: #0f172a;
+        border-left: 5px solid var(--primary);
+        padding-left: 12px;
+      }
+
+      .page-title-box p {
+        margin: 0;
+        color: var(--text-sub);
+        font-size: 0.92rem;
+      }
+
+      /* カレンダーカード */
+      .calendar-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 22px;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        margin-bottom: 24px;
+      }
+
+      .calendar-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      .legend-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 0.84rem;
+        color: var(--text-sub);
+      }
+
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .dot-busy {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        background: #039be5;
+        display: inline-block;
+      }
+
+      .dot-free {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        background: #ffffff;
+        border: 1px solid #94a3b8;
+        display: inline-block;
+      }
+
+      .view-switch {
+        display: inline-flex;
+        gap: 6px;
+      }
+
+      .view-btn {
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .view-btn.active {
+        background: var(--primary);
+        color: #ffffff;
+        border-color: var(--primary);
+      }
+
+      /* レスポンシブ Googleカレンダー埋め込み枠 */
+      .calendar-embed-wrap {
+        position: relative;
+        width: 100%;
+        height: 620px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #ffffff;
+      }
+
+      .calendar-embed-wrap iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+
+      @media (max-width: 640px) {
+        .calendar-embed-wrap {
+          height: 480px;
+        }
+        .calendar-card {
+          padding: 14px;
+        }
+      }
+
+      /* 予約案内バナー */
+      .reserve-cta-box {
+        background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%);
+        border: 1px solid #bfdbfe;
+        border-radius: 12px;
+        padding: 20px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .reserve-cta-text h3 {
+        margin: 0 0 4px;
+        font-size: 1.08rem;
+        color: #1e3a8a;
+      }
+
+      .reserve-cta-text p {
+        margin: 0;
+        font-size: 0.88rem;
+        color: #334155;
+      }
+
+      /* Web担当者向けコード紹介ボックス */
+      .code-guide-card {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 20px 24px;
+      }
+
+      .code-guide-card h3 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+        color: #0f172a;
+      }
+
+      .code-guide-card p {
+        margin: 0 0 12px;
+        font-size: 0.86rem;
+        color: var(--text-sub);
+      }
+
+      .code-box {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 14px;
+        border-radius: 8px;
+        font-family: monospace;
+        font-size: 0.8rem;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-all;
+        margin-bottom: 10px;
+      }
+
+      .copy-btn {
+        background: #334155;
+        color: #ffffff;
+        border: none;
+        padding: 7px 14px;
+        border-radius: 6px;
+        font-size: 0.82rem;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .copy-btn:hover {
+        background: #1e293b;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- サンプルページであることを示す上部バー -->
+    <div class="demo-ribbon">
+      <span>公開イメージサンプル</span>
+      施設予約システムの「Googleカレンダー自動同期機能」を使って、既存ホームページへ空き状況カレンダーを埋め込んだ表示例です。
+    </div>
+
+    <!-- 施設ホームページ風ヘッダー -->
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="facility-brand">
+          <div class="facility-logo">公</div>
+          <div>
+            <h1 class="facility-name">〇〇コミュニティセンター</h1>
+            <div class="facility-sub">
+              開館時間 9:00〜22:00 ／ 休館日：毎週火曜・年末年始
+            </div>
+          </div>
+        </div>
+        <a href="#reserve-guide" class="header-cta"
+          >📅 空き状況を確認してWeb予約する ➔</a
+        >
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-title-box">
+        <h2>各部屋の空き状況・予約カレンダー</h2>
+        <p>
+          予約システムで受け付けた最新の予約状況（Web予約・窓口予約・休館日）が自動的にリアルタイム反映されます。
+        </p>
+      </div>
+
+      <!-- Googleカレンダー埋め込みカード -->
+      <section class="calendar-card">
+        <div class="calendar-toolbar">
+          <div class="legend-group">
+            <span class="legend-item"
+              ><i class="dot-busy"></i> 予定あり（予約済・休館）</span
+            >
+            <span class="legend-item"
+              ><i class="dot-free"></i> 空白の時間帯（予約可能）</span
+            >
+          </div>
+          <div class="view-switch" aria-label="表示モード切替">
+            <button
+              type="button"
+              class="view-btn active"
+              onclick="switchCalMode('MONTH', this)"
+            >
+              月表示
+            </button>
+            <button
+              type="button"
+              class="view-btn"
+              onclick="switchCalMode('WEEK', this)"
+            >
+              週表示
+            </button>
+            <button
+              type="button"
+              class="view-btn"
+              onclick="switchCalMode('AGENDA', this)"
+            >
+              予定リスト
+            </button>
+          </div>
+        </div>
+
+        <div class="calendar-embed-wrap">
+          <iframe
+            id="googleCalFrame"
+            src="https://calendar.google.com/calendar/embed?src=82f91fd4b9667ba39675529ae30f33f1b6d1e5db6f39c25600174c319dc0489a%40group.calendar.google.com&ctz=Asia%2FTokyo"
+            style="border: 0"
+            width="800"
+            height="600"
+            frameborder="0"
+            scrolling="no"
+            title="施設空き状況 Googleカレンダー"
+          ></iframe>
+        </div>
+      </section>
+
+      <!-- Web予約への誘導ボックス -->
+      <section class="reserve-cta-box" id="reserve-guide">
+        <div class="reserve-cta-text">
+          <h3>ご希望の日時に空きがありましたか？</h3>
+          <p>
+            ログイン画面から24時間いつでもオンライン予約が可能です（お電話・窓口でも受け付けております）。
+          </p>
+        </div>
+        <a
+          href="https://sisetsu489.github.io/lp.html"
+          class="header-cta"
+          style="background: #1d4ed8"
+        >
+          🖥️ Web予約ログイン画面へ進む ➔
+        </a>
+      </section>
+
+      <!-- 施設ホームページ担当者向け 埋め込みコード案内 -->
+      <section class="code-guide-card">
+        <h3>🔧 ホームページ担当者様へ：そのまま貼り付けられる埋め込みコード</h3>
+        <p>
+          WordPress・Wix・Jimdo・自治体のCMSなどで「カスタムHTML」ブロックを追加し、以下のコードを貼り付けるだけで同じカレンダーを公開できます。
+        </p>
+        <div class="code-box" id="embedCodeText">
+          &lt;iframe
+          src="https://calendar.google.com/calendar/embed?src=82f91fd4b9667ba39675529ae30f33f1b6d1e5db6f39c25600174c319dc0489a%40group.calendar.google.com&amp;ctz=Asia%2FTokyo"
+          style="border: 0" width="800" height="600" frameborder="0"
+          scrolling="no"&gt;&lt;/iframe&gt;
+        </div>
+        <button type="button" class="copy-btn" onclick="copyEmbedCode()">
+          📋 埋め込みコードをコピーする
+        </button>
+        <span
+          id="copyStatus"
+          style="
+            margin-left: 10px;
+            font-size: 0.82rem;
+            color: #059669;
+            font-weight: bold;
+          "
+        ></span>
+      </section>
+    </main>
+
+    <script>
+      const BASE_CAL_SRC =
+        "https://calendar.google.com/calendar/embed?src=82f91fd4b9667ba39675529ae30f33f1b6d1e5db6f39c25600174c319dc0489a%40group.calendar.google.com&ctz=Asia%2FTokyo";
+
+      function switchCalMode(mode, btn) {
+        const frame = document.getElementById("googleCalFrame");
+        if (frame) {
+          frame.src = BASE_CAL_SRC + "&mode=" + mode;
+        }
+        document.querySelectorAll(".view-btn").forEach(function (el) {
+          el.classList.remove("active");
+        });
+        if (btn) btn.classList.add("active");
+      }
+
+      function copyEmbedCode() {
+        const text = document.getElementById("embedCodeText").textContent;
+        navigator.clipboard.writeText(text).then(function () {
+          const st = document.getElementById("copyStatus");
+          st.textContent = "✅ コピーしました！";
+          setTimeout(function () {
+            st.textContent = "";
+          }, 2500);
+        });
+      }
+    </script>
+  </body>
+</html>
