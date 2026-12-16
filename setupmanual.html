@@ -351,6 +351,31 @@
         background: #475569;
       }
 
+      /* 目次へ戻るフローティングボタン */
+      .back-to-toc {
+        position: fixed;
+        right: 18px;
+        bottom: 20px;
+        background: #1e293b;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: bold;
+        padding: 9px 14px;
+        border-radius: 999px;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+        z-index: 900;
+        opacity: 0.9;
+        transition:
+          opacity 0.15s,
+          transform 0.15s;
+      }
+
+      .back-to-toc:hover {
+        opacity: 1;
+        transform: translateY(-2px);
+      }
+
       /* ライトボックス（画像拡大モーダル） */
       .lightbox {
         display: none;
@@ -385,13 +410,14 @@
           box-shadow: none;
           border: 1px solid #cbd5e1;
         }
-        .lightbox {
+        .lightbox,
+        .back-to-toc {
           display: none !important;
         }
       }
     </style>
   </head>
-  <body>
+  <body id="top">
     <!-- ヘッダー -->
     <header class="hero-header">
       <div class="hero-badge">導入施設様向け 初期導入ガイド</div>
@@ -425,7 +451,7 @@
       </div>
 
       <!-- 目次 -->
-      <nav class="toc-card" aria-label="目次">
+      <nav class="toc-card" id="toc" aria-label="目次">
         <h2 class="toc-title">📋 セットアップの全体ステップ（全19ステップ）</h2>
         <ul class="toc-grid">
           <li>
@@ -918,7 +944,7 @@
         <div class="step-header">
           <span class="step-num">STEP 14</span>
           <h3 class="step-title">
-            発行された「ウェブアプリのURL」をクリックする
+            発行された「ウェブアプリのURL」をクリックしてブックマーク保存する
           </h3>
         </div>
         <div class="step-body">
@@ -926,12 +952,18 @@
             デプロイが完了すると、「ウェブアプリ」欄に専用のURL（<code
               class="inline-code"
               >https://script.google.com/macros/s/.../exec</code
-            >）が発行されます。
+            >）が発行されます。この<strong>URLをクリック</strong>すると、新しいタブでお客様専用の施設予約システムが起動します。
           </p>
-          <p>
-            この<strong>URLをクリック</strong>すると、新しいタブでお客様専用の施設予約システムが起動します（※
-            このURLがシステムのログイン・予約受付URLになりますので、ブックマーク登録をおすすめします）。
-          </p>
+          <div class="callout callout-warn">
+            <span class="callout-title"
+              >🔖
+              このURLは必ずブックマーク（お気に入り）へ保存してください</span
+            >
+            ここで発行されたURLは、<strong>①施設管理者（職員）のログイン画面</strong>であると同時に、<strong>②利用者（住民・団体）へ案内するWeb予約受付ページのURL</strong>にもなります（URLは共通で、ログインIDによって表示画面が自動切り替えされます）。<br />
+            ※万が一URLが分からなくなった場合は、Googleドライブのスプレッドシートを開き「拡張機能
+            ＞ Apps Script ＞ デプロイ ＞
+            デプロイを管理」からいつでも再確認できます。
+          </div>
           <figure class="shot-figure">
             <img
               src="images/setup14.png"
@@ -1023,17 +1055,20 @@
         <div class="step-header">
           <span class="step-num">STEP 16</span>
           <h3 class="step-title">
-            「同名スプレッドシートの確認」が出た場合の選択方法
+            「同名スプレッドシートの確認」が出た場合の選択方法（該当する場合のみ）
           </h3>
         </div>
         <div class="step-body">
+          <div class="callout callout-info">
+            <span class="callout-title"
+              >ℹ️ 初めて導入される施設様は、この画面は表示されません</span
+            >
+            この確認ダイアログは、過去にお試し等で同じ施設名のスプレッドシートをすでにGoogleドライブ内に作成している場合のみ表示されます。表示されなかった場合は、そのまま
+            <strong>STEP 17</strong> へお進みください。
+          </div>
           <p>
-            Google
-            ドライブ内に同じ施設名のスプレッドシートがすでに存在する場合、「⚠️
-            同名スプレッドシートの確認」ダイアログが表示されます。
-          </p>
-          <p>
-            新規でセットアップを開始する場合は、オレンジ色のボタン<strong>「既存データは引き継がず、古いファイルを『【旧バックアップ】』に退避して新規開始する」</strong>を選択してください（※
+            「⚠️
+            同名スプレッドシートの確認」ダイアログが表示された場合は、新規でセットアップを開始するならオレンジ色のボタン<strong>「既存データは引きがず、古いファイルを『【旧バックアップ】』に退避して新規開始する」</strong>を選択してください（※
             再セットアップで過去の部屋・会員・予約データを引き継ぎたい場合は上の青いボタンを選択します）。
           </p>
           <figure class="shot-figure">
@@ -1127,10 +1162,24 @@
             <span class="callout-title"
               >🎉 次のステップ（運用開始に向けて）</span
             >
-            ダッシュボードの<strong>「⚙ システム設定」</strong
-            >から、施設の所在地・利用規約・貸出備品・予約可能期間などの詳細設定を行うことができます。また、画面右上の<strong
-              >「📖 操作マニュアル」</strong
-            >から、窓口受付や利用者向け画面の使い方をご確認いただけます。
+            <ul class="action-list" style="margin: 6px 0 0; padding-left: 20px">
+              <li>
+                <strong>施設の詳細設定</strong>：ダッシュボードの<strong
+                  >「⚙ システム設定」</strong
+                >から、施設の所在地・利用規約・貸出備品・予約可能期間などの詳細設定を行うことができます。
+              </li>
+              <li>
+                <strong>Googleカレンダー連携（任意）</strong
+                >：Googleカレンダーとの自動同期や、利用者予約画面冒頭への「空き状況カレンダー（全設備統合）」の埋め込み表示を利用される場合は、<strong
+                  >「⚙ システム設定 ＞ Googleカレンダー連携設定」</strong
+                >からカレンダーIDを設定してください。
+              </li>
+              <li>
+                <strong>操作方法の確認</strong>：画面上部の<strong
+                  >「📖 操作マニュアル」</strong
+                >から、窓口受付や利用者向け画面の使い方をご確認いただけます。
+              </li>
+            </ul>
           </div>
           <figure class="shot-figure">
             <img
@@ -1163,6 +1212,9 @@
         >
       </footer>
     </main>
+
+    <!-- 目次へ戻るフローティングボタン -->
+    <a href="#toc" class="back-to-toc" title="目次へ戻る">▲ 目次へ</a>
 
     <!-- 画像拡大ライトボックス -->
     <div id="lightbox" class="lightbox" onclick="closeLightbox()">
