@@ -4,16 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      施設予約システム Lite / PRO 開発・販売元 | Cloud Knot（クラウドノット）
+      Cloud Knot（クラウドノット）| 施設予約・出勤簿管理システム 開発・販売
     </title>
     <meta
       name="description"
-      content="Google WorkspaceとGoogleカレンダーを活用した低コスト・高セキュリティな施設予約システム Lite / PRO の開発・販売を行っています。公共施設・公民館・コミュニティセンターのDXとBCP対策を支援します。"
+      content="Google Workspace・Googleカレンダー・LINEを活用した低コスト・高セキュリティな業務DXシステム（施設予約システム Lite / PRO、LINE出勤簿・給与管理システム）の開発・販売を行っています。"
     />
     <style>
       :root {
         --primary: #0f4c81;
         --primary-light: #1e6bb8;
+        --line-green: #06c755;
+        --line-green-dark: #059b42;
         --accent: #eab308;
         --bg-cream: #faf8f5;
         --bg-white: #ffffff;
@@ -26,6 +28,10 @@
         box-sizing: border-box;
         margin: 0;
         padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
       }
 
       body {
@@ -83,6 +89,7 @@
         gap: 20px;
         font-size: 0.92rem;
         font-weight: 600;
+        flex-wrap: wrap;
       }
 
       .nav-links a {
@@ -108,7 +115,7 @@
       }
 
       .hero-inner {
-        max-width: 840px;
+        max-width: 860px;
         margin: 0 auto;
       }
 
@@ -145,10 +152,10 @@
 
       .btn {
         display: inline-block;
-        padding: 14px 28px;
+        padding: 13px 26px;
         border-radius: 8px;
         font-weight: 700;
-        font-size: 0.98rem;
+        font-size: 0.96rem;
         transition:
           transform 0.15s,
           box-shadow 0.15s;
@@ -245,9 +252,18 @@
         align-items: center;
       }
 
+      .product-divider {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 56px 0;
+      }
+
       @media (max-width: 768px) {
         .product-box {
           grid-template-columns: 1fr;
+        }
+        .product-box.reverse .product-visual {
+          order: -1;
         }
       }
 
@@ -255,7 +271,7 @@
         background: var(--bg-cream);
         border: 1px solid var(--border);
         border-radius: 12px;
-        padding: 20px;
+        padding: 24px;
         text-align: center;
       }
 
@@ -263,6 +279,30 @@
         max-width: 100%;
         height: auto;
         border-radius: 8px;
+      }
+
+      .visual-placeholder {
+        background: linear-gradient(135deg, #e6f9ee 0%, #d1f4e0 100%);
+        border: 1px solid #a7e8c4;
+        border-radius: 10px;
+        padding: 40px 20px;
+        color: #065f46;
+      }
+
+      .visual-placeholder .icon {
+        font-size: 2.6rem;
+        margin-bottom: 10px;
+      }
+
+      .visual-placeholder .title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      .visual-placeholder .sub {
+        font-size: 0.9rem;
+        opacity: 0.88;
       }
 
       .product-badge-row {
@@ -285,6 +325,11 @@
       .product-badge.free {
         background: #dcfce7;
         color: #15803d;
+      }
+
+      .product-badge.line {
+        background: #e6f9ee;
+        color: var(--line-green-dark);
       }
 
       .product-info h3 {
@@ -319,6 +364,10 @@
         flex-shrink: 0;
       }
 
+      .feature-list.green li::before {
+        color: var(--line-green);
+      }
+
       .product-links {
         display: flex;
         gap: 12px;
@@ -330,16 +379,27 @@
         color: #ffffff;
       }
 
+      .btn-green {
+        background: var(--line-green);
+        color: #ffffff;
+      }
+
       .btn-secondary {
         background: var(--bg-cream);
         color: var(--primary);
         border: 1px solid var(--primary);
       }
 
+      .btn-secondary-green {
+        background: var(--bg-cream);
+        color: var(--line-green-dark);
+        border: 1px solid var(--line-green);
+      }
+
       /* 開発元情報テーブル */
       .info-table {
         width: 100%;
-        max-width: 760px;
+        max-width: 780px;
         margin: 0 auto;
         background: var(--bg-white);
         border-collapse: collapse;
@@ -415,9 +475,9 @@
         </a>
         <nav class="nav-links">
           <a href="#philosophy">開発理念</a>
-          <a href="#product">製品紹介</a>
-          <a href="#about">開発元概要</a>
-          <a href="lp.html">製品詳細・無料申込</a>
+          <a href="#products">製品紹介</a>
+          <a href="#about">事業概要</a>
+          <a href="mailto:support@sisetsu489.com">お問い合わせ</a>
         </nav>
       </div>
     </header>
@@ -426,22 +486,22 @@
     <section class="hero">
       <div class="hero-inner">
         <span class="hero-badge"
-          >Google Workspace × Googleカレンダー 業務DXシステム開発</span
+          >Google Workspace × Googleカレンダー × LINE 業務DXシステム開発</span
         >
         <h1>
-          現場の予約管理を、もっとシンプルに、<br />もっと安全・低コストに。
+          現場の予約管理と勤怠・給与を、<br />もっとシンプルに、安全・低コストに。
         </h1>
         <p>
           高額な月額クラウドサービスに頼らず、普段お使いの Google
-          スプレッドシートと Googleカレンダー環境だけで完結する<br />
-          「施設予約システム Lite / PRO」を開発・提供しています。
+          スプレッドシート・Googleカレンダー・LINEだけで完結する<br />
+          公共施設・小規模事業所・農家向けの業務DXシステムを開発・提供しています。
         </p>
         <div class="hero-buttons">
-          <a href="lp.html" class="btn btn-accent"
-            >施設予約システム Lite（無料）/ PRO の詳細を見る</a
+          <a href="#product-reserve" class="btn btn-accent"
+            >① 施設予約システムを見る</a
           >
-          <a href="setup.html" class="btn btn-outline"
-            >導入・セットアップはこちら</a
+          <a href="#product-kintai" class="btn btn-outline"
+            >② 出勤簿・給与管理システムを見る</a
           >
         </div>
       </div>
@@ -459,23 +519,24 @@
             <div class="card-icon">🔒</div>
             <h3>データはすべて自組織内に完結</h3>
             <p>
-              予約台帳や利用者情報は外部サーバーではなく、導入施設様ご自身の
+              予約台帳や勤怠・給与データは外部サーバーではなく、導入組織様ご自身の
               Google
               ドライブ内に保存されます。情報漏洩リスクを抑えた安全な運用が可能です。
             </p>
           </div>
           <div class="card">
             <div class="card-icon">💡</div>
-            <h3>維持費ゼロ・買い切り＆無償版を用意</h3>
+            <h3>維持費ほぼゼロの低コスト設計</h3>
             <p>
-              まずは無期限無料の「Lite版」で実機検証でき、全機能を使う「Pro版」も月額費用ゼロの買い切り型。予算規模の限られた公民館・自治体施設・地域コミュニティでも無理なく導入できます。
+              Google Workspace と LINE
+              公式アカウントの無料利用枠を最大限活用。高額な月額サーバー維持費を抑え、予算の限られた自治体施設・小規模事業所・農園でも無理なく導入できます。
             </p>
           </div>
           <div class="card">
             <div class="card-icon">⚙️</div>
-            <h3>Googleカレンダー連携＆万全のBCP対策</h3>
+            <h3>現場で「本当に使える」実用性</h3>
             <p>
-              24時間Web予約や電話窓口の代理入力はもちろん、職員・HP公開用Googleカレンダーとの自動同期や、通信障害時にも使える緊急用オフラインExcel週間マップまで現場目線で実装しています。
+              スマホ1台での直感的な操作、紙印刷やオフラインExcelによる緊急時BCP対策、パスワード＆トークン認証など、日々の現場運営に根ざした機能を実装しています。
             </p>
           </div>
         </div>
@@ -483,13 +544,15 @@
     </section>
 
     <!-- 製品紹介 -->
-    <section id="product" class="product-section">
+    <section id="products" class="product-section">
       <div class="container">
         <div class="section-title">
           <span>PRODUCTS</span>
           <h2>提供製品のご案内</h2>
         </div>
-        <div class="product-box">
+
+        <!-- 製品①：施設予約システム -->
+        <div id="product-reserve" class="product-box">
           <div class="product-visual">
             <img
               src="main.jpg"
@@ -499,6 +562,7 @@
           </div>
           <div class="product-info">
             <div class="product-badge-row">
+              <span class="product-badge">製品①</span>
               <span class="product-badge free">Lite版 0円（無期限）</span>
               <span class="product-badge">Pro版 買い切り 49,800円</span>
               <span class="product-badge">Googleカレンダー自動連携</span>
@@ -525,7 +589,7 @@
             </ul>
             <div class="product-links">
               <a href="lp.html" class="btn btn-primary"
-                >製品紹介・料金プランを見る</a
+                >製品紹介・料金・お申し込み</a
               >
               <a href="manual.html" class="btn btn-secondary"
                 >操作マニュアルを見る</a
@@ -533,37 +597,98 @@
             </div>
           </div>
         </div>
+
+        <hr class="product-divider" />
+
+        <!-- 製品②：LINE出勤簿・給与管理システム -->
+        <div id="product-kintai" class="product-box reverse">
+          <div class="product-info">
+            <div class="product-badge-row">
+              <span class="product-badge line">製品②</span>
+              <span class="product-badge free">ランニングコストほぼ0円</span>
+              <span class="product-badge line">LINE 6分割メニュー</span>
+              <span class="product-badge">給与明細PDF自動作成</span>
+            </div>
+            <h3>LINEで完結！出勤簿・給与管理システム</h3>
+            <p>
+              農家・小規模事業所向けの勤怠・作業日報・給与計算システムです。スタッフも管理者も、いつものLINEをタップするだけで打刻・集計・明細作成までスマホ1台で完結します。
+            </p>
+            <ul class="feature-list green">
+              <li>
+                管理者・スタッフとも迷わない「1ページ6ボタン」のシンプル設計
+              </li>
+              <li>
+                時給・源泉税（甲欄/乙欄・扶養人数）・締め日設定と連動した給与計算＆個人別・まとめPDF自動作成・メール送信
+              </li>
+              <li>
+                月別出勤実績（名前・給与計算付き）・作業日報・スタッフ名簿・修正依頼一覧の
+                CSV / PDF 一括メール出力
+              </li>
+              <li>
+                管理画面にパスワードロック＆サーバー側トークン検証を標準搭載し、安全に運用可能
+              </li>
+            </ul>
+            <div class="product-links">
+              <a href="kintai_lp.html" class="btn btn-green">製品紹介を見る</a>
+              <a href="kintai_manual.html" class="btn btn-secondary-green"
+                >管理画面マニュアルを見る</a
+              >
+            </div>
+          </div>
+          <div class="product-visual">
+            <!-- ✏️ 画像を用意されたら img タグに差し替えできます -->
+            <div class="visual-placeholder">
+              <div class="icon">📱</div>
+              <div class="title">LINE × Googleスプレッドシート</div>
+              <div class="sub">
+                出退勤打刻・作業日報・給与明細PDF・CSV出力を<br />いつものLINEとスマホ管理画面で一元化
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 開発元概要 -->
+    <!-- 事業概要 -->
     <section id="about">
       <div class="container">
         <div class="section-title">
           <span>ABOUT US</span>
-          <h2>開発・販売元情報</h2>
+          <h2>事業・開発元概要</h2>
         </div>
         <table class="info-table">
           <tr>
             <th>屋号 / ブランド名</th>
-            <td>
-              Cloud Knot クラウドノット（施設予約システム Lite / PRO
-              開発・販売事務局）
-            </td>
+            <td>Cloud Knot（クラウドノット）</td>
+          </tr>
+          <tr>
+            <th>代表責任者</th>
+            <td>石堂 英治</td>
+          </tr>
+          <tr>
+            <th>所在地</th>
+            <td>〒731-0305 広島県安芸高田市八千代町上根843</td>
+          </tr>
+          <tr>
+            <th>電話番号</th>
+            <td>050-5847-9123</td>
           </tr>
           <tr>
             <th>事業内容</th>
             <td>
-              Google Workspace / Apps Script
+              Google Workspace / Apps Script / LINE
               を活用した業務効率化システムの企画・開発・販売・導入支援
             </td>
           </tr>
           <tr>
-            <th>主要製品</th>
+            <th>提供製品</th>
             <td>
-              施設予約システム Lite / PRO（<a
+              ① 施設利用予約システム Lite / PRO（<a
                 href="https://sisetsu489.github.io/lp.html"
-                >https://sisetsu489.github.io/lp.html</a
+                >lp.html</a
+              >）<br />
+              ② LINEで完結！出勤簿・給与管理システム（<a href="kintai_lp.html"
+                >kintai_lp.html</a
               >）
             </td>
           </tr>
@@ -581,14 +706,10 @@
     <!-- フッター -->
     <footer>
       <div class="footer-inner">
-        <div>
-          &copy; 2026 Cloud Knot クラウドノット / 施設予約システム Lite &amp;
-          PRO. All Rights Reserved.
-        </div>
+        <div>&copy; 2026 Cloud Knot クラウドノット. All Rights Reserved.</div>
         <div class="footer-links">
-          <a href="lp.html">製品紹介</a>
-          <a href="setup.html">セットアップ</a>
-          <a href="manual.html">操作マニュアル</a>
+          <a href="lp.html">施設予約システム</a>
+          <a href="kintai_lp.html">出勤簿・給与管理</a>
           <a href="terms.html">利用規約</a>
           <a href="privacy.html">プライバシーポリシー</a>
         </div>
