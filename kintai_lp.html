@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      LINEで完結！出勤簿・給与管理システム | Cloud Knot（クラウドノット）
+    </title>
+    <meta
+      name="description"
+      content="農家・小規模事業所向けの勤怠・作業日報・給与計算システム。いつものLINEとGoogleスプレッドシートだけで、出退勤打刻・源泉税計算・給与明細PDF作成・CSV出力までスマホ1台で完結します。"
+    />
+    <style>
+      :root {
+        --primary: #0f4c81;
+        --primary-dark: #0f2942;
+        --line-green: #06c755;
+        --line-green-dark: #05a646;
+        --accent: #eab308;
+        --bg-cream: #faf8f5;
+        --bg-white: #ffffff;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --border: #e2e8f0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+          Meiryo, sans-serif;
+        color: var(--text-main);
+        background-color: var(--bg-cream);
+        line-height: 1.75;
+      }
+
+      a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      /* ヘッダー */
+      header {
+        background: var(--bg-white);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 14px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--text-main);
+      }
+
+      .brand img {
+        height: 38px;
+        width: auto;
+        border-radius: 6px;
+        object-fit: contain;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 18px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        color: var(--text-main);
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: var(--line-green-dark);
+      }
+
+      /* ヒーローセクション */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          #059b42 0%,
+          #06c755 55%,
+          #0aa870 100%
+        );
+        color: #ffffff;
+        padding: 72px 20px 64px;
+        text-align: center;
+      }
+
+      .hero-inner {
+        max-width: 820px;
+        margin: 0 auto;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        padding: 4px 16px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 18px;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+        line-height: 1.35;
+        margin-bottom: 18px;
+        font-weight: 700;
+      }
+
+      .hero p {
+        font-size: 1.03rem;
+        opacity: 0.96;
+        margin-bottom: 32px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 13px 28px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.96rem;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn-white {
+        background: #ffffff;
+        color: var(--line-green-dark);
+      }
+
+      .btn-outline {
+        background: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+      }
+
+      /* セクション共通 */
+      section {
+        padding: 64px 20px;
+      }
+
+      section.alt {
+        background: var(--bg-white);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .section-title span {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--line-green-dark);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+
+      .section-title h2 {
+        font-size: 1.65rem;
+        color: var(--text-main);
+        margin-bottom: 8px;
+      }
+
+      .section-title p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+
+      /* グリッド・カード */
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 22px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+      }
+
+      .card {
+        background: var(--bg-white);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 26px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      }
+
+      .card h3 {
+        font-size: 1.12rem;
+        margin-bottom: 10px;
+        color: var(--text-main);
+      }
+
+      .card p {
+        font-size: 0.92rem;
+        color: var(--text-muted);
+      }
+
+      .tag {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--line-green-dark);
+        background: #e6f9ee;
+        padding: 3px 10px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .tag.blue {
+        color: var(--primary);
+        background: #e0f2fe;
+      }
+
+      .check-list {
+        list-style: none;
+        margin-top: 12px;
+      }
+
+      .check-list li {
+        padding: 6px 0 6px 24px;
+        position: relative;
+        font-size: 0.92rem;
+        color: var(--text-main);
+      }
+
+      .check-list li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: 6px;
+        color: var(--line-green);
+        font-weight: 700;
+      }
+
+      /* コストボックス */
+      .highlight-box {
+        background: var(--bg-white);
+        border: 2px solid var(--line-green);
+        border-radius: 16px;
+        padding: 32px 24px;
+        text-align: center;
+        max-width: 680px;
+        margin: 0 auto;
+        box-shadow: 0 4px 14px rgba(6, 199, 85, 0.08);
+      }
+
+      .price-num {
+        font-size: 2.3rem;
+        font-weight: 800;
+        color: var(--line-green-dark);
+        margin: 8px 0;
+      }
+
+      .price-note {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-top: 8px;
+      }
+
+      /* 導入ステップ */
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 16px;
+      }
+
+      .step-card {
+        background: var(--bg-cream);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+
+      .step-num {
+        display: inline-block;
+        background: var(--line-green);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.76rem;
+        padding: 2px 10px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+      }
+
+      .step-card h4 {
+        font-size: 1rem;
+        margin-bottom: 6px;
+      }
+
+      .step-card p {
+        font-size: 0.86rem;
+        color: var(--text-muted);
+      }
+
+      /* FAQ */
+      .faq-item {
+        background: var(--bg-white);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 18px 22px;
+        margin-bottom: 12px;
+        max-width: 780px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .faq-q {
+        font-weight: 700;
+        font-size: 0.96rem;
+        margin-bottom: 6px;
+        color: var(--text-main);
+      }
+
+      .faq-a {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      /* 事業者情報テーブル */
+      .info-table {
+        width: 100%;
+        max-width: 780px;
+        margin: 0 auto;
+        background: var(--bg-white);
+        border-collapse: collapse;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+
+      .info-table th,
+      .info-table td {
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        font-size: 0.92rem;
+      }
+
+      .info-table th {
+        width: 30%;
+        background: #f8fafc;
+        color: var(--text-main);
+        font-weight: 600;
+      }
+
+      .info-table tr:last-child th,
+      .info-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* お問い合わせ */
+      .contact {
+        background: var(--primary-dark);
+        color: #ffffff;
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      .contact h2 {
+        font-size: 1.65rem;
+        margin-bottom: 12px;
+      }
+
+      .contact p {
+        font-size: 0.96rem;
+        color: #cbd5e1;
+        margin-bottom: 26px;
+      }
+
+      /* 申込フォーム */
+      .apply-box {
+        background: #ffffff;
+        color: var(--text-main);
+        max-width: 560px;
+        margin: 24px auto 0;
+        padding: 28px 24px;
+        border-radius: 14px;
+        text-align: left;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      }
+      .apply-box label {
+        display: block;
+        font-size: 0.88rem;
+        font-weight: 700;
+        margin: 14px 0 6px;
+      }
+      .apply-box input,
+      .apply-box textarea {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 0.96rem;
+        font-family: inherit;
+      }
+      .apply-box button {
+        width: 100%;
+        margin-top: 20px;
+        padding: 14px;
+        border: none;
+        border-radius: 999px;
+        background: var(--line-green);
+        color: #ffffff;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .apply-box button:disabled {
+        background: #9fd8b5;
+        cursor: not-allowed;
+      }
+      #applyMsg {
+        display: none;
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+      #applyMsg.ok {
+        background: #e6f9ee;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+      }
+      #applyMsg.err {
+        background: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+      }
+
+      /* フッター */
+      footer {
+        background: #0f172a;
+        color: #94a3b8;
+        padding: 36px 20px;
+        font-size: 0.85rem;
+      }
+
+      .footer-inner {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
+        color: #cbd5e1;
+      }
+
+      .footer-links a:hover {
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ヘッダー -->
+    <header>
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <img
+            src="logo2.jpg"
+            alt="Cloud Knot ブランドロゴ"
+            onerror="this.style.display = 'none'"
+          />
+          <span>Cloud Knot | 出勤簿・給与管理システム</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#features">機能紹介</a>
+          <a href="#security">セキュリティ</a>
+          <a href="#cost">運用コスト</a>
+          <a href="#faq">FAQ</a>
+          <a href="manual.html">操作マニュアル</a>
+          <a href="index.html">事業トップへ</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ヒーロー -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-badge">
+          農家・小規模事業所向け｜ランニングコストほぼ0円
+        </div>
+        <h1>LINEで完結！<br />かんたん出勤簿・給与管理システム</h1>
+        <p>
+          タイムカードも、エクセルの手計算も、もう不要。<br />
+          いつものLINEをタップするだけで、出勤打刻・作業日報・給与明細PDF作成・CSVデータ出力までスマホ1台で完結します。
+        </p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-white">導入のご相談・お申し込み</a>
+          <a href="manual.html" class="btn btn-outline"
+            >管理画面マニュアルを見る</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 課題解決 -->
+    <section class="alt">
+      <div class="container">
+        <div class="section-title">
+          <span>PROBLEMS</span>
+          <h2>こんなお悩みはありませんか？</h2>
+          <p>
+            毎日の打刻集計や月末の給与計算にかかる手間を、まるごと自動化します。
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>紙のタイムカードの集計が大変</h3>
+            <p>
+              月末に全員分の出勤簿を集めて、休憩時間を引いて電卓やExcelに打ち直す作業に何時間もかかっている。
+            </p>
+          </div>
+          <div class="card">
+            <h3>源泉税や明細作りが煩雑</h3>
+            <p>
+              甲欄・乙欄や扶養人数ごとの源泉徴収税額の計算、個人別の給与明細書PDFの作成・配布が毎月の負担になっている。
+            </p>
+          </div>
+          <div class="card">
+            <h3>専用アプリは高くて使いにくい</h3>
+            <p>
+              市販の勤怠システムは月額料金が高く、パート・アルバイトさんに新しいアプリを入れてもらうのもハードルが高い。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 機能紹介 -->
+    <section id="features">
+      <div class="container">
+        <div class="section-title">
+          <span>FEATURES</span>
+          <h2>誰でも迷わない「1ページ6ボタン」のシンプル設計</h2>
+          <p>
+            管理者用・スタッフ用それぞれ専用のLINEメニューをご用意しています。
+          </p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag">管理者用LINE</span>
+            <h3>スマホ1台で現場も給与もまるごと管理</h3>
+            <ul class="check-list">
+              <li>
+                <strong>本日の出勤・出勤中一覧：</strong
+                >誰が今働いているか即確認
+              </li>
+              <li>
+                <strong>修正依頼のワンタップ対応：</strong
+                >完了通知＋コメント返信も可能
+              </li>
+              <li>
+                <strong>今月の集計・作業実績：</strong
+                >締め日ごとの概算総額をすぐ表示
+              </li>
+              <li>
+                <strong>訂正・変更・設定画面：</strong
+                >時給・税設定、打刻訂正、config設定
+              </li>
+              <li>
+                <strong>給与計算・PDF自動作成：</strong
+                >個人別＋全員まとめPDFを保存＆送信
+              </li>
+              <li>
+                <strong>CSV / PDF データ出力：</strong
+                >出勤実績・作業日報・名簿・修正依頼を選択送信
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag blue">スタッフ用LINE</span>
+            <h3>いつものLINEだから説明いらずですぐ使える</h3>
+            <ul class="check-list">
+              <li>
+                <strong>出勤・退勤打刻：</strong
+                >ボタンをタップするだけの簡単操作
+              </li>
+              <li>
+                <strong>作業日報の記録：</strong
+                >作業・品目名や数量をスマホから報告
+              </li>
+              <li>
+                <strong>今月の実績・過去の履歴：</strong
+                >自分の勤務日数・時間をいつでも確認
+              </li>
+              <li>
+                <strong>修正依頼・連絡：</strong
+                >打刻忘れや変更依頼をLINEから送信
+              </li>
+              <li>
+                <strong>給与明細メール受取：</strong
+                >確定した給与明細PDFがメールに届く
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セキュリティ・実用機能 -->
+    <section id="security" class="alt">
+      <div class="container">
+        <div class="section-title">
+          <span>SECURITY &amp; UTILITY</span>
+          <h2>現場で磨かれた「安心・実用」の仕組み</h2>
+          <p>
+            個人運用だけでなく、複数人・他事業所での導入にも耐えるしっかりした設計です。
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>🔒 パスワード＆トークン認証</h3>
+            <p>
+              管理画面にはパスワードロックを標準搭載。さらにサーバー側で一時トークン（6時間有効）を検証するため、URLを知られても不正な操作・データ取得はできません。
+            </p>
+          </div>
+          <div class="card">
+            <h3>📊 Excelですぐ開けるCSV出力</h3>
+            <p>
+              「月別出勤実績（名前・給与計算付き）」「作業日報」「スタッフ名簿」「修正依頼一覧」をチェックボックスで選び、UTF-8（BOM付き）CSVまたはPDFで管理者宛てにメール送信。
+            </p>
+          </div>
+          <div class="card">
+            <h3>🧮 源泉税・締め日も柔軟に対応</h3>
+            <p>
+              扶養控除等申告書の提出有無（甲欄／乙欄）と扶養人数から源泉徴収税額を自動計算。20日締め・末日締めなどの設定も管理画面から変更できます。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 運用コスト -->
+    <section id="cost">
+      <div class="container">
+        <div class="section-title">
+          <span>COST</span>
+          <h2>運用コストはほぼ0円</h2>
+          <p>
+            Googleスプレッドシート × Google Apps Script ×
+            LINE公式アカウント（無料プラン）で動作します。
+          </p>
+        </div>
+        <div class="highlight-box">
+          <div>月額ランニングコスト目安（10〜20名規模）</div>
+          <div class="price-num">0円 / 月</div>
+          <p style="font-size: 0.92rem; color: var(--text-muted)">
+            データはすべてご自身のGoogleドライブ（スプレッドシート）に保存されるため、<br />
+            外部サービスにデータを預ける心配もありません。
+          </p>
+          <div class="price-note">
+            ※初期導入・カスタマイズ費用についてはお気軽にお問い合わせください。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 導入の流れ -->
+    <section class="alt">
+      <div class="container">
+        <div class="section-title">
+          <span>FLOW</span>
+          <h2>導入の流れ</h2>
+          <p>最短即日で運用をスタートできます。</p>
+        </div>
+        <div class="steps">
+          <div class="step-card">
+            <span class="step-num">STEP 1</span>
+            <h4>ご相談・お申し込み</h4>
+            <p>
+              フォームからお申し込みいただくと、ライセンスキーとセットアップ画面URLがメールで届きます。
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 2</span>
+            <h4>初期セットアップ</h4>
+            <p>
+              スプレッドシートをGoogleドライブにコピーし、LINE公式アカウントと連携します。
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 3</span>
+            <h4>スタッフへ共有</h4>
+            <p>
+              LINE友だち追加のQRコードを共有。新しいアプリのインストールは不要です。
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 4</span>
+            <h4>運用スタート</h4>
+            <p>
+              その日から出勤打刻・集計・月末の給与明細PDF作成が自動化されます。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-title">
+          <span>FAQ</span>
+          <h2>よくある質問</h2>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. パソコンが苦手でも使えますか？</div>
+          <p class="faq-a">
+            はい。日々の確認や時給・打刻の修正、給与明細PDF作成、CSV出力まで、ほぼすべての操作がスマホのLINEと管理画面から行えます。
+          </p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. スタッフが増えても追加料金はかかりますか？</div>
+          <p class="faq-a">
+            10〜20名規模であればLINE公式アカウントの無料プランの範囲内で運用可能です。通知通数が増えた場合のみ、LINE公式アカウントの標準プランへのアップグレードをご検討ください。
+          </p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">
+            Q.
+            源泉税が不要なスタッフと必要なスタッフが混在していても大丈夫ですか？
+          </div>
+          <p class="faq-a">
+            はい。スタッフごとに「源泉税：あり／なし」「扶養区分：あり／なし」「扶養人数」「明細メール送信：あり／なし」を個別に設定できます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 開発元情報 -->
+    <section class="alt">
+      <div class="container">
+        <div class="section-title">
+          <span>ABOUT US</span>
+          <h2>開発・販売元情報</h2>
+        </div>
+        <table class="info-table">
+          <tr>
+            <th>屋号 / ブランド名</th>
+            <td>Cloud Knot（クラウドノット）</td>
+          </tr>
+          <tr>
+            <th>代表責任者</th>
+            <td>石堂 英治</td>
+          </tr>
+          <tr>
+            <th>所在地</th>
+            <td>〒731-0305 広島県安芸高田市八千代町上根843</td>
+          </tr>
+          <tr>
+            <th>電話番号</th>
+            <td>050-5847-9123</td>
+          </tr>
+          <tr>
+            <th>お問い合わせ先</th>
+            <td>
+              <a
+                href="mailto:support@sisetsu489.com?subject=LINE出勤簿・給与管理システムのお問い合わせ"
+                >support@sisetsu489.com</a
+              >
+            </td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- お申し込み・お問い合わせ -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2>お申し込み・導入のご相談</h2>
+        <p>
+          下記フォームからお申し込みいただくと、ライセンスキーとセットアップ画面のURLをメールでお届けします。
+        </p>
+
+        <div class="apply-box">
+          <form id="applyForm">
+            <label for="applicantName">お名前 / 農園・事業所名（必須）</label>
+            <input
+              id="applicantName"
+              name="applicantName"
+              type="text"
+              required
+              placeholder="例：〇〇農園 山田太郎"
+            />
+
+            <label for="applicantEmail">メールアドレス（必須）</label>
+            <input
+              id="applicantEmail"
+              name="email"
+              type="email"
+              required
+              placeholder="example@gmail.com"
+            />
+
+            <label for="applicantNote">スタッフ人数・ご要望（任意）</label>
+            <textarea
+              id="applicantNote"
+              name="note"
+              rows="2"
+              placeholder="例：スタッフ5名、末日締め予定"
+            ></textarea>
+
+            <button id="applyBtn" type="submit">
+              申し込む（ライセンスキーをメールで受け取る）
+            </button>
+          </form>
+          <div id="applyMsg"></div>
+        </div>
+
+        <p style="margin-top: 20px; font-size: 0.9rem">
+          フォームを使わずメールで相談したい方：<br />
+          <a
+            href="mailto:support@sisetsu489.com?subject=LINE出勤簿・給与管理システムの導入相談"
+            style="
+              color: #86efac;
+              text-decoration: underline;
+              font-weight: bold;
+            "
+          >
+            support@sisetsu489.com
+          </a>
+          <button
+            type="button"
+            onclick="
+              navigator.clipboard.writeText('support@sisetsu489.com');
+              this.textContent = 'コピーしました！';
+            "
+            style="
+              margin-left: 8px;
+              padding: 4px 10px;
+              font-size: 0.78rem;
+              border-radius: 6px;
+              border: 1px solid #cbd5e1;
+              background: #fff;
+              color: #1e293b;
+              cursor: pointer;
+            "
+          >
+            アドレスをコピー
+          </button>
+        </p>
+      </div>
+    </section>
+
+    <script>
+      // ライセンス管理用GASのWebアプリURL（/exec）
+      const LICENSE_API_URL =
+        "https://script.google.com/macros/s/AKfycbzlWJJ8innxRiqVTJ4RXGFH3QvjsQjjH1euNVL0T1H4wsZCQtl98PXi9CW5L1E6_ZAG/exec";
+
+      document
+        .getElementById("applyForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const btn = document.getElementById("applyBtn");
+          const msg = document.getElementById("applyMsg");
+          const applicantName = document
+            .getElementById("applicantName")
+            .value.trim();
+          const email = document.getElementById("applicantEmail").value.trim();
+          const note = document.getElementById("applicantNote").value.trim();
+
+          btn.disabled = true;
+          btn.textContent = "送信中...";
+          msg.style.display = "none";
+
+          try {
+            const body = new URLSearchParams({
+              action: "apply",
+              applicantName: applicantName,
+              email: email,
+              note: note,
+            });
+
+            const res = await fetch(LICENSE_API_URL, {
+              method: "POST",
+              body: body,
+            });
+            const data = await res.json();
+
+            msg.style.display = "block";
+            if (data.ok) {
+              msg.className = "ok";
+              msg.textContent =
+                "お申し込みを受け付けました！ご入力のメールアドレスにライセンスキーとセットアップ画面のURLをお送りしましたのでご確認ください。";
+              document.getElementById("applyForm").reset();
+            } else {
+              msg.className = "err";
+              msg.textContent = data.message || "送信に失敗しました。";
+            }
+          } catch (err) {
+            msg.style.display = "block";
+            msg.className = "err";
+            msg.textContent =
+              "通信エラーが発生しました。時間をおいて再度お試しください。";
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "申し込む（ライセンスキーをメールで受け取る）";
+          }
+        });
+    </script>
+
+    <!-- フッター -->
+    <footer>
+      <div class="footer-inner">
+        <div>&copy; 2026 Cloud Knot クラウドノット. All Rights Reserved.</div>
+        <div class="footer-links">
+          <a href="index.html">事業トップ</a>
+          <a href="lp.html">施設予約システム</a>
+          <a href="manual.html">管理画面マニュアル</a>
+          <a href="terms.html">利用規約</a>
+          <a href="privacy.html">プライバシーポリシー</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
