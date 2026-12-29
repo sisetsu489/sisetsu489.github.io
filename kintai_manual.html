@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>出勤簿管理システム｜導入・操作マニュアル</title>
+    <style>
+      :root {
+        --primary: #06c755;
+        --primary-dark: #059b42;
+        --accent: #2b6cb0;
+        --bg: #f5f6f8;
+        --card: #ffffff;
+        --text: #222222;
+        --muted: #5f6c7b;
+        --border: #e2e8f0;
+        --warn-bg: #fff8e6;
+        --warn-border: #f5c26b;
+        --info-bg: #eef5fc;
+        --info-border: #90cdf4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
+          "Yu Gothic", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.7;
+      }
+      .container {
+        max-width: 840px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+
+      /* ヘッダー */
+      .manual-header {
+        background: var(--card);
+        border-top: 6px solid var(--primary);
+        border-radius: 12px;
+        padding: 24px 28px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        margin-bottom: 20px;
+      }
+      .manual-header .badge {
+        display: inline-block;
+        background: #e6f9ee;
+        color: var(--primary-dark);
+        font-size: 12px;
+        font-weight: bold;
+        padding: 3px 10px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+      }
+      .manual-header h1 {
+        margin: 0 0 6px;
+        font-size: 24px;
+        line-height: 1.35;
+      }
+      .manual-header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .print-bar {
+        margin-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .back-link {
+        font-size: 13px;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: bold;
+      }
+      .back-link:hover {
+        text-decoration: underline;
+      }
+      .print-btn {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 16px;
+        font-size: 13px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .print-btn:hover {
+        opacity: 0.9;
+      }
+
+      /* 目次 */
+      .toc {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 24px;
+        margin-bottom: 20px;
+      }
+      .toc-title {
+        font-size: 14px;
+        font-weight: bold;
+        color: var(--muted);
+        margin: 0 0 8px;
+      }
+      .toc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 6px 18px;
+      }
+      .toc a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 13.5px;
+      }
+      .toc a:hover {
+        text-decoration: underline;
+      }
+
+      /* 章タイトル */
+      .chapter-title {
+        margin: 28px 0 12px;
+        padding: 8px 14px;
+        background: #1e293b;
+        color: #ffffff;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+      }
+
+      /* セクションカード */
+      .section {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 22px 26px;
+        margin-bottom: 18px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+        page-break-inside: avoid;
+      }
+      h2 {
+        margin: 0 0 14px;
+        font-size: 18px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #edf2f7;
+        color: #1a202c;
+      }
+      h3 {
+        margin: 18px 0 8px;
+        font-size: 15px;
+        color: var(--accent);
+      }
+      ol,
+      ul {
+        margin: 8px 0;
+        padding-left: 22px;
+      }
+      li {
+        margin-bottom: 6px;
+        font-size: 14.5px;
+      }
+      code {
+        background: #f1f5f9;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+        color: #0f172a;
+      }
+
+      /* 注意・補足ボックス */
+      .callout {
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-top: 14px;
+        font-size: 13.5px;
+      }
+      .callout.info {
+        background: var(--info-bg);
+        border-left: 4px solid var(--info-border);
+      }
+      .callout.warn {
+        background: var(--warn-bg);
+        border-left: 4px solid var(--warn-border);
+      }
+      .callout strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      /* テーブル */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0;
+        font-size: 14px;
+      }
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #f8fafc;
+        font-weight: bold;
+        white-space: nowrap;
+      }
+
+      /* フッター */
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 28px;
+      }
+
+      /* 印刷用スタイル */
+      @media print {
+        body {
+          background: #fff;
+        }
+        .container {
+          max-width: 100%;
+          padding: 0;
+        }
+        .print-bar,
+        .toc {
+          display: none;
+        }
+        .manual-header,
+        .section {
+          box-shadow: none;
+          border: 1px solid #d1d5db;
+          margin-bottom: 12px;
+          padding: 16px 20px;
+        }
+        @page {
+          size: A4 portrait;
+          margin: 12mm;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="manual-header">
+        <div class="badge">Cloud Knot｜公式マニュアル</div>
+        <h1>出勤簿管理システム｜導入・操作マニュアル</h1>
+        <p>
+          初期セットアップ（申込〜LINE連携）から、管理画面での日常操作・給与明細PDF作成、スタッフへの案内方法までを1ページにまとめています。
+        </p>
+        <div class="print-bar">
+          <a href="kintai_lp.html" class="back-link"
+            >← 出勤簿システム紹介ページへ戻る</a
+          >
+          <button class="print-btn" onclick="window.print()">
+            印刷 / PDFで保存
+          </button>
+        </div>
+      </header>
+
+      <!-- 目次 -->
+      <nav class="toc">
+        <div class="toc-title">目次（クリックすると該当項目へ移動します）</div>
+        <div class="toc-grid">
+          <a href="#setup-1">1-1. ライセンスキー受け取り・シートコピー</a>
+          <a href="#setup-2">1-2. LINE公式アカウントの作成・ID取得</a>
+          <a href="#setup-3">1-3. スプレッドシート・Webアプリ初期設定</a>
+          <a href="#admin-1">2-1. 管理画面を開く・ログインする</a>
+          <a href="#admin-2">2-2. タブ構成と各機能</a>
+          <a href="#admin-3">2-3. 「時給・税設定」タブ</a>
+          <a href="#admin-4">2-4. 「打刻訂正」タブ</a>
+          <a href="#admin-5">2-5. 「給与・PDF」タブ（PDF作成・CSV出力）</a>
+          <a href="#admin-6">2-6. 「システム設定」タブ</a>
+          <a href="#staff-1">3-1. スタッフへの共有・使い方案内</a>
+        </div>
+      </nav>
+
+      <!-- ================= 第1章 ================= -->
+      <div class="chapter-title">第1章：導入・初期セットアップ（初回のみ）</div>
+
+      <section id="setup-1" class="section">
+        <h2>1-1. ライセンスキー受け取りとスプレッドシートのコピー</h2>
+        <ol>
+          <li>
+            紹介ページ（LP）のお申し込みフォームからお申し込みいただくと、ご入力のメールアドレスに
+            <strong>ライセンスキー</strong
+            >（例：<code>AGRI-XXXX-XXXX-XXXX</code>）と
+            <strong>セットアップ画面URL</strong> が届きます。
+          </li>
+          <li>メール内のセットアップ画面URLを開きます。</li>
+          <li>
+            <strong>「ライセンスキー」</strong> と
+            <strong>「お申し込み時のメールアドレス」</strong> を入力し、
+            <strong>[認証してセットアップへ進む]</strong> を押します。
+          </li>
+          <li>
+            認証が完了すると、青いボタン
+            <strong
+              >「配布用スプレッドシートを自分のGoogleドライブにコピーする」</strong
+            >
+            が表示されますのでクリックします。
+          </li>
+          <li>
+            Googleのコピー確認画面で
+            <strong>[コピーを作成]</strong>
+            をクリックすると、ご自身のGoogleドライブにシステム本体が保存されます。
+          </li>
+        </ol>
+        <div class="callout warn">
+          <strong>ご注意ください</strong>
+          コピーしたスプレッドシートは、今後すべての出勤データ・給与データが保存される大切な原本です。誤って削除したり、第三者へ編集権限を共有したりしないでください。
+        </div>
+      </section>
+
+      <section id="setup-2" class="section">
+        <h2>1-2. LINE公式アカウントの作成とID・トークン取得</h2>
+        <p style="margin: 0 0 8px; font-size: 14px">
+          出退勤の打刻や通知を受け取るため、<strong
+            >LINE公式アカウント（無料プランでOK）</strong
+          >
+          を作成し、以下の情報を控えます。
+        </p>
+        <ol>
+          <li>
+            <a href="https://entry.line.biz/" target="_blank" rel="noopener"
+              >LINE Official Account Manager</a
+            >
+            でアカウントを作成します。
+          </li>
+          <li>
+            管理画面の
+            <strong>[設定] ＞ [Messaging API]</strong> を開き、Messaging API
+            を利用する設定を有効にします。
+          </li>
+          <li>
+            <strong>LINE Developers</strong>
+            のコンソールを開き、作成したチャネルから以下の2つをコピーしてメモします。
+            <ul>
+              <li><strong>チャネルシークレット</strong>（基本設定タブ）</li>
+              <li>
+                <strong>チャネルアクセストークン（長期）</strong>（Messaging
+                API設定タブ ＞ 発行）
+              </li>
+            </ul>
+          </li>
+          <li>
+            LINE Official Account Manager の
+            <strong>[応答設定]</strong> で、以下のように変更します。
+            <ul>
+              <li>応答モード：<strong>Bot</strong>（またはチャットと併用）</li>
+              <li>あいさつメッセージ：任意</li>
+              <li><strong>Webhook：オン</strong></li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <section id="setup-3" class="section">
+        <h2>1-3. スプレッドシート・Webアプリの初期設定</h2>
+        <ol>
+          <li>
+            コピーしたスプレッドシートを開き、上部メニューの
+            <strong>[拡張機能] ＞ [Apps Script]</strong> を開きます。
+          </li>
+          <li>
+            右上の
+            <strong>[デプロイ] ＞ [新しいデプロイ]</strong> をクリックし、種類を
+            <strong>「ウェブアプリ」</strong> にして以下の設定でデプロイします。
+            <ul>
+              <li>次のユーザーとして実行：<strong>自分</strong></li>
+              <li>アクセスできるユーザー：<strong>全員</strong></li>
+            </ul>
+          </li>
+          <li>
+            発行された
+            <strong>ウェブアプリURL（末尾が <code>/exec</code> のURL）</strong>
+            をコピーします。
+          </li>
+          <li>
+            先ほど開いた
+            <strong>LINE Developers ＞ Messaging API設定 ＞ Webhook URL</strong>
+            にそのURLを貼り付け、<strong>[検証]</strong> で成功を確認し、<strong
+              >「Webhookの利用」をオン</strong
+            >
+            にします。
+          </li>
+          <li>
+            スプレッドシートの
+            <code>config</code>
+            シート（または管理画面の「システム設定」タブ）で、農園・事業所名、締め日、管理者パスワードなどを設定すれば準備完了です。
+          </li>
+        </ol>
+        <div class="callout info">
+          <strong>初回のみ権限承認が必要です</strong>
+          Apps Script
+          の初回デプロイ・実行時に「承認が必要です」と表示された場合は、<strong
+            >[権限を確認] ＞ ご自身のアカウントを選択 ＞ [詳細] ＞
+            [（プロジェクト名）に移動] ＞ [許可]</strong
+          >
+          の順で進めてください。
+        </div>
+      </section>
+
+      <!-- ================= 第2章 ================= -->
+      <div class="chapter-title">
+        第2章：管理画面 操作マニュアル（管理者用）
+      </div>
+
+      <section id="admin-1" class="section">
+        <h2>2-1. 管理画面を開く・ログインする</h2>
+        <ol>
+          <li>
+            管理用LINEのリッチメニューから
+            <strong>「訂正・変更・設定」</strong
+            >（または共有された管理画面URL）をタップします。
+          </li>
+          <li><strong>「管理者認証」</strong> 画面が表示されます。</li>
+          <li>
+            事前に設定した管理者パスワードを入力し、<strong>[ログイン]</strong>
+            を押します（Enterキーでもログインできます）。
+          </li>
+        </ol>
+        <div class="callout info">
+          <strong>セキュリティについて</strong>
+          ・ログイン状態は同じタブ内であれば維持されます。<br />
+          ・セキュリティ保護のため、<strong>ログインから6時間が経過すると自動で期限切れ</strong>となります。操作時にログイン画面へ戻ったら、再度パスワードを入力してください。
+        </div>
+      </section>
+
+      <section id="admin-2" class="section">
+        <h2>2-2. タブ構成</h2>
+        <p style="margin: 0 0 8px; font-size: 14px">
+          ログインすると、画面上部に以下の
+          <strong>4つのタブ</strong> が表示されます。
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>タブ名</th>
+              <th>主な用途</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>時給・税設定</strong></td>
+              <td>スタッフごとの時給・源泉税・扶養・メールアドレス設定</td>
+            </tr>
+            <tr>
+              <td><strong>打刻訂正</strong></td>
+              <td>スタッフの作業開始・終了・休憩時間の修正</td>
+            </tr>
+            <tr>
+              <td><strong>給与・PDF</strong></td>
+              <td>月別の給与明細PDF作成、CSV / PDF 帳票のメール出力</td>
+            </tr>
+            <tr>
+              <td><strong>システム設定</strong></td>
+              <td>農園名・締め日・挨拶文・管理者パスワードなどの設定</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="admin-3" class="section">
+        <h2>2-3. 「時給・税設定」タブ</h2>
+        <p style="margin: 0 0 8px; font-size: 14px">
+          スタッフの給与計算やメール送信に関する設定を変更します。
+        </p>
+        <ol>
+          <li>
+            <strong>スタッフを選択</strong>
+            プルダウンから対象者を選びます（現在の時給と設定が自動反映されます）。
+          </li>
+          <li>
+            必要に応じて以下の項目を変更します。
+            <ul>
+              <li>
+                <strong>新しい時給（円）</strong
+                >：数字のみで入力（例：<code>1150</code>）
+              </li>
+              <li><strong>源泉税</strong>：「あり」または「なし」</li>
+              <li>
+                <strong>扶養区分</strong
+                >：「あり（甲欄）」または「なし（乙欄）」
+              </li>
+              <li>
+                <strong>扶養人数</strong
+                >：扶養控除等申告書に記載の人数（<code>0</code>〜<code>7</code>
+                など）
+              </li>
+              <li>
+                <strong>メールアドレス</strong>：給与明細PDFの送信先アドレス
+              </li>
+              <li>
+                <strong>給与明細メール送信区分</strong
+                >：「あり」にすると、月末のPDF作成時に本人へ自動送信されます
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>本人にLINEで通知を送る</strong
+            >：チェックを入れたまま更新すると、変更内容が本人のLINEに自動通知されます（不要な場合はチェックを外してください）。
+          </li>
+          <li><strong>[時給・税を更新する]</strong> を押して完了です。</li>
+        </ol>
+      </section>
+
+      <section id="admin-4" class="section">
+        <h2>2-4. 「打刻訂正」タブ</h2>
+        <p style="margin: 0 0 8px; font-size: 14px">
+          打刻忘れや時間修正の依頼があった際に使用します。
+        </p>
+        <ol>
+          <li>
+            <strong>対象スタッフ</strong> と
+            <strong>対象日</strong> を選択します。
+          </li>
+          <li>
+            登録されている出勤時刻・退勤時刻・休憩時間（分）が表示されます。
+          </li>
+          <li>正しい時刻や休憩時間に入力し直します。</li>
+          <li>
+            必要に応じて「修正理由」や「本人にLINEで通知」のチェックを設定し、<strong
+              >[打刻を訂正する]</strong
+            >
+            を押して完了です。
+          </li>
+        </ol>
+      </section>
+
+      <section id="admin-5" class="section">
+        <h2>2-5. 「給与・PDF」タブ（給与明細PDF作成・CSV出力）</h2>
+        <h3>給与明細PDFの作成・送信</h3>
+        <ol>
+          <li>対象の <strong>年月</strong> を選択します。</li>
+          <li>
+            <strong>[給与明細PDFを作成]</strong>
+            を押すと、Googleドライブ内に「個人別PDF」および「全員まとめPDF」が自動生成されます。
+          </li>
+          <li>
+            時給・税設定で「給与明細メール送信区分：あり」になっているスタッフには、確定したPDFがメールで自動送信されます。
+          </li>
+        </ol>
+        <h3>CSV / PDF 帳票のメール出力</h3>
+        <ol>
+          <li>
+            出力したい項目（<strong>月別出勤実績／作業日報／スタッフ名簿／修正依頼一覧</strong>）にチェックを入れます。
+          </li>
+          <li>
+            形式（CSV または PDF）を選び、<strong
+              >[管理者宛てにメール送信]</strong
+            >
+            を押します。
+          </li>
+          <li>
+            CSVは UTF-8（BOM付き）で作成されるため、そのまま Excel
+            で開いても文字化けしません。
+          </li>
+        </ol>
+      </section>
+
+      <section id="admin-6" class="section">
+        <h2>2-6. 「システム設定」タブ</h2>
+        <p style="margin: 0 0 8px; font-size: 14px">
+          事業所全体の共通設定を変更できます。
+        </p>
+        <ul>
+          <li>
+            <strong>農園・事業所名</strong
+            >：給与明細PDFのタイトルなどに反映されます
+          </li>
+          <li>
+            <strong>締め日</strong>：<code>20</code>（20日締め）、<code
+              >末日</code
+            >
+            など
+          </li>
+          <li>
+            <strong>管理者パスワード</strong
+            >：管理画面ログイン用のパスワード（変更後は次回から新パスワードを使用）
+          </li>
+          <li>
+            <strong>通知・挨拶メッセージ</strong
+            >：LINEで送信される定型文のカスタマイズ
+          </li>
+        </ul>
+      </section>
+
+      <!-- ================= 第3章 ================= -->
+      <div class="chapter-title">第3章：スタッフ向けのご案内</div>
+
+      <section id="staff-1" class="section">
+        <h2>3-1. スタッフへの共有と基本的な使い方</h2>
+        <p style="margin: 0 0 8px; font-size: 14px">
+          スタッフの方は、<strong>新しいアプリをインストールする必要はありません</strong>。
+          LINE公式アカウントの「友だち追加用QRコード」を共有し、以下の操作だけを案内してください。
+        </p>
+        <ul>
+          <li>
+            <strong>出勤するとき</strong>：メニューの
+            <strong>「出勤」</strong> をタップ
+          </li>
+          <li>
+            <strong>退勤するとき</strong>：メニューの
+            <strong>「退勤」</strong> をタップ
+          </li>
+          <li>
+            <strong>作業内容を記録するとき</strong>：メニューの
+            <strong>「作業日報」</strong> から品目・数量を送信
+          </li>
+          <li>
+            <strong>打刻忘れ・変更があるとき</strong>：メニューの
+            <strong>「修正依頼」</strong> から連絡
+          </li>
+          <li>
+            <strong>自分の勤務時間を見たいとき</strong>：メニューの
+            <strong>「今月の実績」</strong> をタップ
+          </li>
+        </ul>
+      </section>
+
+      <footer>
+        &copy; 2026 Cloud Knot（クラウドノット）｜出勤簿・給与管理システム
+        マニュアル
+      </footer>
+    </div>
+  </body>
+</html>
