@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>チラシ｜クラウド型 施設利用予約・管理システム（Cloud Knot）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      body {
+        font-family:
+          "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", Meiryo,
+          sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .a4-sheet {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        background: #ffffff;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+        box-sizing: border-box;
+      }
+      @media print {
+        body {
+          background: #ffffff !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        .no-print {
+          display: none !important;
+        }
+        .a4-sheet {
+          width: 100% !important;
+          min-height: auto !important;
+          box-shadow: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-slate-200 text-slate-800 py-6 px-2">
+    <!-- 操作バー（印刷時は非表示） -->
+    <div
+      class="no-print max-w-[210mm] mx-auto mb-4 flex items-center justify-between"
+    >
+      <a
+        href="lp.html"
+        class="text-sm font-bold text-slate-700 hover:text-blue-700 transition"
+      >
+        ← 紹介ページ（LP）へ戻る
+      </a>
+      <button
+        type="button"
+        onclick="window.print()"
+        class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold px-5 py-2.5 rounded-lg shadow transition cursor-pointer"
+      >
+        🖨️ A4・1枚で印刷 / PDF保存
+      </button>
+    </div>
+
+    <!-- A4 チラシ本体 -->
+    <div class="a4-sheet p-6 flex flex-col justify-between gap-3.5">
+      <!-- ① ヘッダー（ヒーロー帯） -->
+      <header
+        class="bg-gradient-to-r from-blue-700 via-blue-600 to-sky-500 text-white rounded-2xl p-5 flex items-center justify-between gap-4"
+      >
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-2">
+            <span
+              class="bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full"
+            >
+              公共施設・民間レンタルスペース・会議室対応
+            </span>
+            <span
+              class="bg-sky-100 text-sky-900 text-[10px] font-bold px-2.5 py-0.5 rounded-full"
+            >
+              📅 Googleカレンダー自動同期対応
+            </span>
+          </div>
+          <h1 class="text-2xl font-extrabold tracking-tight leading-tight mb-1">
+            施設予約をDXで、もっとシンプルに
+          </h1>
+          <p class="text-[11px] text-blue-50 leading-relaxed">
+            紙台帳の手間やダブルブッキングを解消！普段お使いのGoogleカレンダーと自動連携し、
+            24時間Web受付から帳票印刷・BCP対策までこれ1つで完結します。
+          </p>
+        </div>
+        <div
+          class="shrink-0 bg-white rounded-xl p-2 text-center shadow-sm w-28"
+        >
+          <img
+            src="logo.jpg"
+            alt="Cloud Knot"
+            class="h-10 w-auto mx-auto object-contain mb-0.5"
+          />
+          <div class="text-[9px] font-bold text-slate-600 tracking-wide">
+            Cloud Knot
+          </div>
+        </div>
+      </header>
+
+      <!-- ② 対象施設（CHECK） -->
+      <section>
+        <div class="flex items-center gap-2 mb-1.5">
+          <span
+            class="bg-blue-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full tracking-wider"
+            >CHECK</span
+          >
+          <h2 class="text-sm font-extrabold text-slate-900">
+            こんな施設・スペースのお悩みをまるごと解決します
+          </h2>
+        </div>
+        <div class="grid grid-cols-4 gap-2 text-[10px]">
+          <div
+            class="bg-slate-50 border border-slate-200 border-t-2 border-t-blue-600 rounded-lg p-2.5"
+          >
+            <div class="font-bold text-slate-900 mb-0.5">
+              🏛️ 公民館・地区センター
+            </div>
+            <p class="text-slate-600 leading-snug">
+              サークル活動等の重複予約防止と、紙台帳・掲示表作成の手間を大幅削減。
+            </p>
+          </div>
+          <div
+            class="bg-slate-50 border border-slate-200 border-t-2 border-t-blue-600 rounded-lg p-2.5"
+          >
+            <div class="font-bold text-slate-900 mb-0.5">
+              ⚽ 体育館・グラウンド
+            </div>
+            <p class="text-slate-600 leading-snug">
+              全面・半面の柔軟なコマ管理や、夜間照明（ナイター）等の区分に対応。
+            </p>
+          </div>
+          <div
+            class="bg-slate-50 border border-slate-200 border-t-2 border-t-blue-600 rounded-lg p-2.5"
+          >
+            <div class="font-bold text-slate-900 mb-0.5">
+              🚪 貸し会議室・スペース
+            </div>
+            <p class="text-slate-600 leading-snug">
+              時間単位の自動受付とリアルタイム空き表示で、電話対応の負担をゼロに。
+            </p>
+          </div>
+          <div
+            class="bg-slate-50 border border-slate-200 border-t-2 border-t-blue-600 rounded-lg p-2.5"
+          >
+            <div class="font-bold text-slate-900 mb-0.5">
+              🎨 文化会館・ホール
+            </div>
+            <p class="text-slate-600 leading-snug">
+              部屋予約とプロジェクター・音響等の付属備品の同時申請を効率化。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ③ 実際の画面イメージ（IMAGE） -->
+      <section>
+        <div class="flex items-center gap-2 mb-1.5">
+          <span
+            class="bg-sky-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full tracking-wider"
+            >IMAGE</span
+          >
+          <h2 class="text-sm font-extrabold text-slate-900">
+            パソコンからスマホまで、誰でも迷わない操作画面
+          </h2>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div
+            class="border border-slate-200 rounded-lg p-2 bg-slate-50 text-center"
+          >
+            <div
+              class="h-28 bg-white rounded border border-slate-200 flex items-center justify-center overflow-hidden mb-1.5 p-1"
+            >
+              <img
+                src="reservationcalender.png"
+                alt="予約カレンダー画面"
+                class="max-h-full max-w-full object-contain"
+              />
+            </div>
+            <div class="text-[10px] font-bold text-slate-800">
+              ① 予約カレンダー画面
+            </div>
+            <div class="text-[9px] text-slate-500">
+              空き枠を色分けで直感的に確認・選択
+            </div>
+          </div>
+          <div
+            class="border border-slate-200 rounded-lg p-2 bg-slate-50 text-center"
+          >
+            <div
+              class="h-28 bg-white rounded border border-slate-200 flex items-center justify-center overflow-hidden mb-1.5 p-1"
+            >
+              <img
+                src="main.jpg"
+                alt="管理ダッシュボード"
+                class="max-h-full max-w-full object-contain"
+              />
+            </div>
+            <div class="text-[10px] font-bold text-slate-800">
+              ② 管理ダッシュボード
+            </div>
+            <div class="text-[9px] text-slate-500">
+              予約状況・受付ステータスを一括管理
+            </div>
+          </div>
+          <div
+            class="border border-slate-200 rounded-lg p-2 bg-slate-50 text-center"
+          >
+            <div
+              class="h-28 bg-white rounded border border-slate-200 flex items-center justify-center overflow-hidden mb-1.5 p-1"
+            >
+              <img
+                src="printing.png"
+                alt="帳票一括印刷"
+                class="max-h-full max-w-full object-contain"
+              />
+            </div>
+            <div class="text-[10px] font-bold text-slate-800">
+              ③ 帳票一括印刷（Pro版）
+            </div>
+            <div class="text-[9px] text-slate-500">
+              申請書・許可書・領収書・台帳を出力
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ④ 選ばれる強み ＆ Googleカレンダー連携（FEATURES） -->
+      <section>
+        <div class="flex items-center gap-2 mb-1.5">
+          <span
+            class="bg-emerald-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full tracking-wider"
+            >FEATURES</span
+          >
+          <h2 class="text-sm font-extrabold text-slate-900">
+            選ばれる理由と Googleカレンダー完全自動連携
+          </h2>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-[10px]">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+            <div
+              class="font-bold text-slate-900 border-b border-slate-200 pb-1 mb-1.5"
+            >
+              🛡️ 現場の「困った」を解消する強み
+            </div>
+            <ul class="space-y-1 text-slate-700 leading-snug">
+              <li>
+                <span class="text-blue-600 font-bold">✓</span>
+                <b>スマホ予約＋電話・窓口対応：</b
+                >24時間Web受付と窓口代理入力（Pro版）を統合
+              </li>
+              <li>
+                <span class="text-blue-600 font-bold">✓</span>
+                <b>Googleアカウントで即日導入：</b
+                >専用サーバー構築不要・維持費ほぼ0円
+              </li>
+              <li>
+                <span class="text-blue-600 font-bold">✓</span>
+                <b>安心のBCP・緊急対策：</b
+                >紙印刷や4G/5Gスマホ操作、日次14日分自動バックアップ
+              </li>
+              <li>
+                <span class="text-blue-600 font-bold">✓</span>
+                <b>オフラインExcel週間マップ：</b
+                >通信停止時もCSV取込で管理画面を再現（Pro版）
+              </li>
+              <li>
+                <span class="text-blue-600 font-bold">✓</span>
+                <b>堅牢セキュリティ：</b
+                >Google基盤＋独自認証＋利用規約同意機能を搭載
+              </li>
+            </ul>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-lg p-3">
+            <div
+              class="font-bold text-sky-900 border-b border-sky-200 pb-1 mb-1.5"
+            >
+              📅 いつものGoogleカレンダーと双方向連携
+            </div>
+            <ul class="space-y-1 text-slate-700 leading-snug">
+              <li>
+                <span class="text-sky-600 font-bold">✓</span>
+                <b>職員用カレンダー自動同期：</b
+                >全館集約＆設備別色分けで鍵開け・備品を共有
+              </li>
+              <li>
+                <span class="text-sky-600 font-bold">✓</span>
+                <b>公開用「空き状況カレンダー」：</b
+                >団体名を伏せHPや予約画面冒頭に埋め込み表示
+              </li>
+              <li>
+                <span class="text-sky-600 font-bold">✓</span>
+                <b>祝日・点検の自動休館設定：</b
+                >カレンダーと連動して予約不可日を自動ブロック
+              </li>
+              <li>
+                <span class="text-sky-600 font-bold">✓</span>
+                <b>利用者ワンタップ予定登録：</b
+                >確定メールに専用リンクを自動掲載（全プラン対応）
+              </li>
+              <li class="text-[9px] text-sky-800 pt-0.5">
+                ※双方向自動連携・HP公開用同期・自動休館設定はPro版機能です。
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ⑤ 料金プラン（PRICE） -->
+      <section>
+        <div class="flex items-center gap-2 mb-1.5">
+          <span
+            class="bg-amber-500 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full tracking-wider"
+            >PRICE</span
+          >
+          <h2 class="text-sm font-extrabold text-slate-900">
+            選べる2つの料金プラン（月額サーバー維持費 0円）
+          </h2>
+        </div>
+        <div class="grid grid-cols-2 gap-3 items-stretch">
+          <!-- Lite -->
+          <div
+            class="border border-slate-300 rounded-xl overflow-hidden flex flex-col justify-between bg-white"
+          >
+            <div
+              class="bg-slate-600 text-white text-center text-[9px] font-bold py-1"
+            >
+              まずは無料で始める・小規模施設向け
+            </div>
+            <div class="p-3 text-center">
+              <div class="text-xs font-bold text-slate-800">
+                施設予約システム Lite
+              </div>
+              <div class="my-1 flex items-baseline justify-center gap-1">
+                <span class="text-2xl font-extrabold text-slate-900">0</span>
+                <span class="text-xs font-bold text-slate-700">円</span>
+                <span class="text-[10px] text-slate-500"
+                  >（無期限・ずっと無料）</span
+                >
+              </div>
+              <ul
+                class="text-left text-[9.5px] text-slate-700 space-y-0.5 border-t border-slate-100 pt-2"
+              >
+                <li>
+                  ✓ Web予約受付・空き状況カレンダー（最大<b>3部屋</b>まで）
+                </li>
+                <li>✓ 当日の来館受付・予約一覧／確定メールに予定登録URL</li>
+                <li>✓ セットアップマニュアル完備（セルフ導入）</li>
+                <li class="text-slate-400">
+                  ※代理予約・帳票印刷・双方向カレンダー連携等はPro限定
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Pro -->
+          <div
+            class="border-2 border-blue-600 rounded-xl overflow-hidden flex flex-col justify-between bg-blue-50/30"
+          >
+            <div
+              class="bg-blue-600 text-white text-center text-[9px] font-bold py-1"
+            >
+              おすすめ・公共施設や本格運用に最適（買い切り）
+            </div>
+            <div class="p-3 text-center">
+              <div class="text-xs font-bold text-blue-900">
+                施設予約システム Pro
+              </div>
+              <div class="my-1 flex items-baseline justify-center gap-1">
+                <span class="text-2xl font-extrabold text-blue-700"
+                  >49,800</span
+                >
+                <span class="text-xs font-bold text-slate-700">円</span>
+                <span class="text-[10px] text-slate-500"
+                  >（税込 54,780円）</span
+                >
+              </div>
+              <ul
+                class="text-left text-[9.5px] text-slate-800 space-y-0.5 border-t border-blue-100 pt-2"
+              >
+                <li>
+                  ✓ Lite全機能 ＋ <b>部屋数無制限</b>・<b>月額/更新料0円</b>
+                </li>
+                <li>
+                  ✓ <b>Googleカレンダー双方向完全連携</b>・電話/窓口代理予約
+                </li>
+                <li>
+                  ✓ 週間マップ・<b>公的帳票一括印刷</b>・CSV・自動バックアップ
+                </li>
+                <li>✓ <b>納品後30日間の無料メールサポート付き</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div
+          class="mt-1.5 text-[9.5px] text-center bg-slate-100 border border-slate-200 rounded-md py-1 px-2 text-slate-700"
+        >
+          💡
+          一般的なSaaS（月1万円〜）は3年間で約<b>36万円〜</b>かかりますが、当システムPro版は買い切り<b
+            >49,800円のみ！</b
+          >
+        </div>
+      </section>
+
+      <!-- ⑥ 導入の流れ（FLOW） -->
+      <section>
+        <div class="flex items-center gap-2 mb-1.5">
+          <span
+            class="bg-indigo-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full tracking-wider"
+            >FLOW</span
+          >
+          <h2 class="text-sm font-extrabold text-slate-900">
+            最短即日でスタート！導入までの3ステップ
+          </h2>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-[10px] text-center">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2">
+            <div class="font-extrabold text-blue-600 mb-0.5">
+              STEP 1：お申し込み
+            </div>
+            <p class="text-slate-600 leading-snug">
+              Lite（無料）またはProを選んで送信。Liteは数分でキーが届きます。
+            </p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2">
+            <div class="font-extrabold text-blue-600 mb-0.5">
+              STEP 2：初期設定（約15分）
+            </div>
+            <p class="text-slate-600 leading-snug">
+              動画・図解マニュアルに沿って施設名や部屋情報を登録します。
+            </p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2">
+            <div class="font-extrabold text-blue-600 mb-0.5">
+              STEP 3：運用スタート
+            </div>
+            <p class="text-slate-600 leading-snug">
+              そのまま無期限利用OK。データそのままいつでもProへ切替可能。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ⑦ フッター（お問い合わせ・連絡先） -->
+      <!-- ⑦ フッター（お問い合わせ・連絡先） -->
+      <footer
+        class="border-t-2 border-slate-800 pt-2.5 flex items-center justify-between gap-4"
+      >
+        <div class="text-[10px] leading-relaxed text-slate-700">
+          <div class="font-extrabold text-blue-700 text-xs mb-0.5">
+            詳細・お申し込み・操作マニュアルはこちら →
+          </div>
+          <div>
+            <strong class="text-slate-900">Cloud Knot（クラウドノット）</strong
+            >｜代表：石堂 英治
+          </div>
+          <div>
+            〒731-0305 広島県安芸高田市八千代町上根843 ／ TEL：050-5847-9123 ／
+            Mail：support@sisetsu489.com
+          </div>
+          <div class="text-[9.5px] text-slate-600">
+            Web：https://sisetsu489.github.io/lp.html
+          </div>
+          <div class="text-[9px] text-slate-500">
+            ※本システムはGoogleアカウント・スプレッドシート・Apps
+            Scriptを活用して動作します。
+          </div>
+        </div>
+        <div class="shrink-0 flex flex-col items-center">
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fsisetsu489.github.io%2Flp.html"
+            alt="紹介ページQRコード"
+            class="w-16 h-16 border border-slate-300 rounded p-0.5 bg-white"
+          />
+          <span class="text-[8px] font-bold text-slate-600 mt-0.5"
+            >スマホで読取</span
+          >
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
