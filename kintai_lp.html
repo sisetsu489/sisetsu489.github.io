@@ -515,6 +515,46 @@
       .footer-links a:hover {
         color: #ffffff;
       }
+
+      /* 実際の操作画面（スマホ3枚横並び） */
+      .screens-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+        text-align: center;
+      }
+      .screen-item {
+        background: var(--bg-white);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px 14px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      }
+      .phone-frame {
+        display: inline-block;
+        background: #0f172a;
+        padding: 6px;
+        border-radius: 18px;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      }
+      .phone-frame img {
+        width: 190px;
+        max-width: 100%;
+        height: auto;
+        border-radius: 12px;
+        display: block;
+      }
+      .screen-caption {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        margin-top: 12px;
+      }
+      .screen-sub {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
     </style>
   </head>
   <body>
@@ -659,6 +699,42 @@
                 >確定した給与明細PDFがメールに届く
               </li>
             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 実際の操作画面 -->
+    <section id="screens">
+      <div class="container">
+        <div class="section-title">
+          <span>SCREENS</span>
+          <h2>実際のスマホ操作画面</h2>
+          <p>
+            スタッフの出退勤打刻から、管理者の集計・給与明細PDF作成まで、すべていつものLINEとスマホ画面で完結します。
+          </p>
+        </div>
+        <div class="screens-grid">
+          <div class="screen-item">
+            <div class="phone-frame">
+              <img src="staff.PNG" alt="スタッフ用LINE画面" />
+            </div>
+            <div class="screen-caption">① スタッフ用LINE</div>
+            <div class="screen-sub">タップだけで出勤・退勤打刻</div>
+          </div>
+          <div class="screen-item">
+            <div class="phone-frame">
+              <img src="kanri.PNG" alt="管理者用LINE画面" />
+            </div>
+            <div class="screen-caption">② 管理者用LINE</div>
+            <div class="screen-sub">出勤状況・作業実績を即確認</div>
+          </div>
+          <div class="screen-item">
+            <div class="phone-frame">
+              <img src="setting.PNG" alt="管理画面（給与・PDF）" />
+            </div>
+            <div class="screen-caption">③ 給与・PDF・CSV管理画面</div>
+            <div class="screen-sub">源泉税計算＆明細PDF自動作成</div>
           </div>
         </div>
       </div>
